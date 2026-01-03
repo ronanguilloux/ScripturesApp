@@ -4,55 +4,110 @@ class CLIHelp:
 
     def print_usage(self):
         help_text = """
-GNT(1)                       Bible CLI Manual                       GNT(1)
+BIBLECLI(1)                      Bible CLI Manual                      BIBLECLI(1)
 
 NAME
-       biblecli - A command-line interface for the Greek New Testament (N1904)
+       biblecli - Command-line interface for the Greek New Testament & Hebrew Bible
+       tob      - Shortcut for displaying French TOB translation
 
 SYNOPSIS
        biblecli [COMMAND | REFERENCE] [ARGS...] [OPTIONS]
+       tob      [REFERENCE] [OPTIONS]
 
 DESCRIPTION
-       biblecli is a tool for reading and searching the Greek New Testament (N1904)
-       along with English and French (TOB) translations.
+       biblecli is a tool for reading and researching the Bible in its original
+       languages and modern translations. It supports:
+       - Greek New Testament (Nestle 1904)
+       - Hebrew Masoretic Text (BHSA - Biblia Hebraica Stuttgartensia)
+       - Septuagint (LXX - Rahlfs 1935)
+       - French Traduction Œcumenique de la Bible (TOB)
+       - English Berean Interlinear Bible
+
+       It features smart lazy-loading of datasets, verse-level cross-references,
+       and a personal notebook for saving connections between texts.
 
 COMMANDS
        list books
               List all available books in the N1904 dataset.
-       
+
        add -c [COLLECTION] -s [SOURCE] -t [TARGET] --type [TYPE] -n [NOTE]
-              Add a new cross-reference to the specified collection.
+              Add a new cross-reference/note to a personal collection.
               
               Arguments:
-              -c, --collection: Collection name (e.g. 'nt_ronan', 'ot_ronan')
-              -s, --source:     Source reference (e.g. 'Mc 1:1')
-              -t, --target:     Target reference (e.g. 'Lc 1:1')
-              --type:           Relation type (parallel, allusion, quotation, other). Default: 'other'
-              -n, --note:       Note text for the relation
+              -c, --collection: Collection name (saved as data/references_nt_[name].json)
+              -s, --source:     Source verse (e.g., 'Mc 1:1')
+              -t, --target:     Target verse or reference note (e.g., 'Lc 1:1')
+              --type:           Relation type (parallel, allusion, quotation, other). 
+                                Default: 'other'
+              -n, --note:       Text content of the note
 
        search [QUERY] (Coming soon)
-              Search for specific terms in the New Testament.
+              Search for specific terms in the texts.
+
+SHORTCUTS
+       tob [REFERENCE]
+              Equivalent to `biblecli [REFERENCE] -s tob`. 
+              Focuses on the French TOB translation. Use -f to view notes.
 
 REFERENCES
-       References can be specified in various formats:
-       - Single verse: "Jn 1:1" or "Jean 1:1"
-       - Verse range: "Mt 5:1-10"
+       Flexible reference parsing supports English and French abbreviations:
+       - Single verse:  "Jn 1:1", "Jean 1:1", "Gen 1:1"
+       - Verse range:   "Mt 5:1-10"
        - Whole chapter: "Mk 4"
+       - Book aliases:  "Gn" = "Gen" = "Genesis", "Mt" = "Matt", etc.: both French and English abbreviations supported.
 
 OPTIONS
        -h, --help
               Show this help message and exit.
 
-       -t, --tr [en|fr|gr]
-              Specify which translations to display.
+       -t, --tr [en|fr|gr|hb]
+              Specify translations to display. Multiple values allowed.
+              Codes:
+              - en: English (Berean)
+              - fr: French (TOB)
+              - gr: Greek (N1904 for NT, LXX for OT)
+              - hb: Hebrew (BHSA)
 
        -c, --crossref
-              Display cross-references at verse level.
+              Display list of cross-references for the verse.
 
        -f, --crossref-full
-              Display cross-references with related verse text.
+              Display cross-references with their full verse text.
 
        -s, --source [SOURCE]
-              Filter cross-references by source (e.g. 'tob'). 
+              Filter cross-references by source id (e.g. 'tob' for TOB notes).
+
+DATA SOURCES
+       N1904 (Greek NT)
+              Nestle 1904 Greek New Testament. Structure based on Tischendorf.
+              Source: github.com/CenterBLC/N1904
+
+       LXX (Greek OT)
+              Septuaginta (Rahlfs 1935).
+              Source: github.com/CenterBLC/LXX
+
+       BHSA (Hebrew OT)
+              Biblia Hebraica Stuttgartensia Amstellodamensis.
+              Source: github.com/ETCBC/bhsa
+
+       TOB (French)
+              Traduction Œcumenique de la Bible.
+              Note: Requires manual setup due to copyright. See ADD_SOURCES.md.
+
+       OpenBible
+              Cross-reference data provided by OpenBible.info.
+
+EXAMPLES
+       biblecli "Jn 3:16" -t en fr gr
+              Show John 3:16 in English, French, and Greek.
+
+       biblecli "Gn 1:1" --tr hb gr
+              Show Genesis 1:1 in Hebrew and Greek Septuagint.
+
+       tob "Mc 1:1" -f
+              Show Mark 1:1 in French with TOB notes and parallels.
+
+       biblecli list books
+              Show all supported book names.
 """
         print(help_text)
