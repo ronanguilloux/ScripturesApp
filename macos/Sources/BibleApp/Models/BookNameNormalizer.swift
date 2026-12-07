@@ -22,8 +22,9 @@ class BookNameNormalizer {
     }
     
     private func loadData() {
-        // Correct way to load resource from Bundle.module
-        guard let url = Bundle.module.url(forResource: "bible_books", withExtension: "json") else {
+        // Packaged .app (make app) ships it in Contents/Resources; swift run uses the SPM bundle.
+        guard let url = Bundle.main.url(forResource: "bible_books", withExtension: "json")
+                     ?? Bundle.module.url(forResource: "bible_books", withExtension: "json") else {
             print("Error: bible_books.json not found in bundle.")
             return
         }

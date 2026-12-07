@@ -488,17 +488,22 @@ server terminal is needed:
 make macos
 ```
 
-To run the app **and** an `ngrok` tunnel together:
-
-```bash
-make run
-```
-This command concurrently builds and runs the Swift macOS application and starts the `ngrok` tunnel using Make's parallel job execution (`-j 2`). 
+The app starts the local API (uvicorn) **and** an `ngrok http 8000` tunnel itself, and stops
+both on quit. `make run` is an alias for `make macos`; `make ngrok` still runs a standalone tunnel.
 
 `make rebuild` wipes `macos/.build` and rebuilds from scratch — only needed after a
 toolchain or SDK change.
 
-*Note: Since both the application build process and ngrok run in the same terminal session, their output may interleave.*
+### From Spotlight (Cmd+Space)
+
+```bash
+make app
+```
+
+Builds a release `Scriptures.app` into `~/Applications`, records the project path for the
+server (`defaults write local.scriptures.BibleApp ScripturesApp_ServerPath …`) and registers
+it with LaunchServices. Then Cmd+Space → "Scriptures". Re-run `make app` after code changes.
+`make icon` regenerates `macos/AppIcon.icns` from `scripts/build/make_icon.swift`.
 
 ### Manually
 

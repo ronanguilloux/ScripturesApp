@@ -39,7 +39,8 @@ class ServerManager: ObservableObject {
     }
 
     private var serverProcess: Process?
-    
+    private var ngrokProcess: Process?
+
     // Check if server is managed externally (e.g. by biblecli start)
     private var isManaged: Bool {
         return ProcessInfo.processInfo.environment["BIBLE_APP_SERVER_MANAGED"] == "true"
@@ -88,8 +89,27 @@ class ServerManager: ObservableObject {
             try task.run()
             self.serverProcess = task
             print("Server started manually from: \(path)")
+            startNgrok()
         } catch {
             print("Failed to start server: \(error)")
+        }
+    }
+
+    /// Public tunnel used by the Google Apps Script in GDocs.
+    // ponytail: no health check/retry; the ngrok agent reconnects itself. Add a watchdog if tunnels die.
+    private func startNgrok() {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/zsh")
+        // -l loads .zprofile so Homebrew's PATH resolves when launched from Spotlight;
+        // exec so terminate() hits ngrok itself, not the shell.
+        task.arguments = ["-lc", "exec ngrok http 8000 --log=false"]
+        task.standardOutput = FileHandle.nullDevice
+        task.standardError = FileHandle.nullDevice
+        do {
+            try task.run()
+            ngrokProcess = task
+        } catch {
+            print("Failed to start ngrok: \(error)")
         }
     }
     
@@ -100,6 +120,8 @@ class ServerManager: ObservableObject {
         }
         serverProcess?.terminate()
         serverProcess = nil
+        ngrokProcess?.terminate()
+        ngrokProcess = nil
     }
     
     func killExistingServer() {
@@ -107,12 +129,15 @@ class ServerManager: ObservableObject {
             print("Server is managed externally. Skipping kill.")
             return
         }
-        // Kill uvicorn process by name (development only)
-        let task = Process()
-        task.launchPath = "/usr/bin/pkill"
-        task.arguments = ["-f", "uvicorn"]
-        try? task.run()
-        task.waitUntilExit()
+        // Kill our uvicorn and any stray ngrok (free tier allows a single session).
+        // Specific/anchored patterns so shells or editors merely mentioning them aren't hit.
+        for pattern in ["uvicorn src\\.api\\.main", "^ngrok http"] {
+            let task = Process()
+            task.launchPath = "/usr/bin/pkill"
+            task.arguments = ["-f", pattern]
+            try? task.run()
+            task.waitUntilExit()
+        }
     }
     
     func restartServer() {

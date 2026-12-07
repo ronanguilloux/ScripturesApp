@@ -1,4 +1,4 @@
-.PHONY: setup install test clean macos rebuild ngrok run build-index
+.PHONY: setup install test clean macos rebuild ngrok run build-index app icon
 
 # Default shell
 SHELL := /bin/bash
@@ -53,5 +53,30 @@ ngrok:
 	ngrok http http://localhost:8000
 	@echo "webservice running."
 
-run:
-	$(MAKE) -j 2 macos ngrok
+# The app starts uvicorn and ngrok itself.
+run: macos
+
+# Spotlight-launchable bundle (Cmd+Space → Scriptures)
+APP        = $(HOME)/Applications/Scriptures.app
+BUNDLE_ID  = local.scriptures.BibleApp
+LSREGISTER = /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+
+app:
+	cd macos && swift build -c release
+	rm -rf "$(APP)" && mkdir -p "$(APP)/Contents/MacOS" "$(APP)/Contents/Resources"
+	cp macos/.build/release/BibleApp "$(APP)/Contents/MacOS/"
+	cp macos/Sources/BibleApp/Resources/bible_books.json macos/AppIcon.icns "$(APP)/Contents/Resources/"
+	cp macos/Info.plist "$(APP)/Contents/"
+	defaults write $(BUNDLE_ID) ScripturesApp_ServerPath "$(CURDIR)"
+	$(LSREGISTER) -f "$(APP)"
+	@echo "Installed $(APP). Cmd+Space → Scriptures"
+
+# Regenerates macos/AppIcon.icns (committed; only needed after editing the script)
+icon:
+	rm -rf /tmp/AppIcon.iconset && mkdir /tmp/AppIcon.iconset
+	swift scripts/build/make_icon.swift /tmp/AppIcon.png
+	for s in 16 32 128 256 512; do \
+		sips -z $$s $$s /tmp/AppIcon.png --out /tmp/AppIcon.iconset/icon_$${s}x$${s}.png >/dev/null; \
+		sips -z $$((s*2)) $$((s*2)) /tmp/AppIcon.png --out /tmp/AppIcon.iconset/icon_$${s}x$${s}@2x.png >/dev/null; \
+	done
+	iconutil -c icns /tmp/AppIcon.iconset -o macos/AppIcon.icns
