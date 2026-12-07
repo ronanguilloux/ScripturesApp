@@ -502,7 +502,10 @@ make app
 
 Builds a release `Scriptures.app` into `~/Applications`, records the project path for the
 server (`defaults write local.scriptures.BibleApp ScripturesApp_ServerPath …`) and registers
-it with LaunchServices. Then Cmd+Space → "Scriptures". Re-run `make app` after code changes.
+it with LaunchServices. Then Cmd+Space → "Scriptures".
+
+`make app-status` tells whether Swift sources changed since the last install; `make app` is a
+no-op when nothing changed. Python changes (`src/`) are not bundled — just restart the app.
 `make icon` regenerates `macos/AppIcon.icns` from `scripts/build/make_icon.swift`.
 
 ### Manually

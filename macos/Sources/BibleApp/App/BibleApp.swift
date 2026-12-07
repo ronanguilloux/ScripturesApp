@@ -1,16 +1,17 @@
 import SwiftUI
 import AppKit
 
+// Plain AppKit entry point. A SwiftUI `App` needs at least one Scene, and its placeholder
+// `Settings { EmptyView() }` shows up as an empty "Scriptures Settings" window when launched
+// from Finder/Spotlight. Settings live in the popover (ReadView), so no scene is needed.
 @main
-struct BibleApp: App {
-    // We use a custom AppDelegate to handle Menu Bar logic
-    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    
-    var body: some Scene {
-        // No window for a background app
-        Settings {
-            EmptyView()
-        }
+enum BibleApp {
+    static let delegate = AppDelegate()
+
+    static func main() {
+        let app = NSApplication.shared
+        app.delegate = delegate
+        app.run()
     }
 }
 
