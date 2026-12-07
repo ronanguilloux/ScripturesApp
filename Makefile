@@ -1,4 +1,4 @@
-.PHONY: setup install test clean macos rebuild ngrok run build-index app icon
+.PHONY: setup install test clean macos rebuild ngrok run build-index app app-status icon
 
 # Default shell
 SHELL := /bin/bash
@@ -61,7 +61,19 @@ APP        = $(HOME)/Applications/Scriptures.app
 BUNDLE_ID  = local.scriptures.BibleApp
 LSREGISTER = /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
-app:
+# The installed binary is a real file target: Make rebuilds only when Swift sources,
+# Info.plist or the icon are newer than the last install (Python is run live, not bundled).
+# ponytail: mtime-based; a git checkout may trigger one needless rebuild.
+APP_BIN = $(APP)/Contents/MacOS/BibleApp
+APP_SRC = $(shell find macos/Sources -type f) macos/Package.swift macos/Info.plist macos/AppIcon.icns
+
+app: $(APP_BIN)
+
+app-status:
+	@$(MAKE) -s -q "$(APP_BIN)" && echo "Scriptures.app is up to date" \
+	  || echo "Swift sources changed since last install: run make app"
+
+$(APP_BIN): $(APP_SRC)
 	cd macos && swift build -c release
 	rm -rf "$(APP)" && mkdir -p "$(APP)/Contents/MacOS" "$(APP)/Contents/Resources"
 	cp macos/.build/release/BibleApp "$(APP)/Contents/MacOS/"
