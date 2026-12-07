@@ -32,3 +32,7 @@ run:
 
 ### Negative
 - Terminal output from the Swift build process (`swift build && swift run`) and the `ngrok` dashboard will interleave in the same session. This can cause the `ngrok` UI to look messy if Swift emits standard output during execution.
+
+## Update
+
+Superseded for ngrok: the macOS app now starts and stops the `ngrok http 8000` tunnel itself (see `ServerManager.startNgrok`), so `make run` is just `make macos`.
