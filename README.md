@@ -69,11 +69,11 @@ When you run the tool for the first time with an internet connection, it will au
 
 ### 2. French TOB, Bible de Jerusalem, and Ketab al-Nabi translations (Manual Setup, personal copy required)
 
-The [ADD_SOURCES.md](ADD_SOURCES.md) file contains all technical instructions to add the TOB French text and how to 
+The [docs/usage/ADD_SOURCES.md](ADD_SOURCES.md) file contains all technical instructions to add the TOB French text and how to 
 1. Respect copyright and licensing restrictions, acquiring online an EPUB copy of these editions.
 2. Leverage your private copy right (in France) plus the DRM-free EPUB open formats to extract the text and create your own Text-Fabric dataset.
 
-A detailed process is described in [ADD_SOURCES.md](ADD_SOURCES.md) and will allow you to add the **Traduction Œcumenique de la Bible (TOB)** and the Bible de Jerusalem (BJ) French translations. Same for the Arabic NAV translation.
+A detailed process is described in [docs/usage/ADD_SOURCES.md](ADD_SOURCES.md) and will allow you to add the **Traduction Œcumenique de la Bible (TOB)** and the Bible de Jerusalem (BJ) French translations. Same for the Arabic NAV translation.
 
 ## Usage
 
