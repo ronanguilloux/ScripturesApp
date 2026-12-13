@@ -10,7 +10,7 @@ from collections import defaultdict
 
 # Add project root to path
 current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.dirname(current_dir)
+project_root = os.path.dirname(os.path.dirname(current_dir))  # scripts/build -> repo root
 sys.path.append(project_root)
 
 from src.application.services import AdapterFactory
@@ -105,12 +105,14 @@ def build_index(adapter, books: Set[str], corpus_name: str, output_path: str):
                 # Get Words / Lemmas
                 for w_node in L.d(v_node, otype='word'):
                     # Get lemma features
-                    # N1904 uses 'lemma', LXX uses 'lex' (usually) or 'lemma'
+                    # N1904 uses 'lemma'; LXX has 'lex_utf8' (Greek) and 'lex' (Latin
+                    # transliteration, e.g. 'agapao': never matches a Greek query).
                     lemma = None
-                    if hasattr(F, 'lemma'):
-                        lemma = F.lemma.v(w_node)
-                    if not lemma and hasattr(F, 'lex'):
-                        lemma = F.lex.v(w_node)
+                    for feat in ('lemma', 'lex_utf8', 'lex'):
+                        if hasattr(F, feat):
+                            lemma = getattr(F, feat).v(w_node)
+                            if lemma:
+                                break
                         
                     if lemma:
                         lemma_norm = normalize_text(lemma)

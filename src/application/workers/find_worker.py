@@ -244,7 +244,9 @@ def find_in_index(lemma: str, original_word: str, corpus: str, limit: int):
     for c_name in corpora:
         index = load_index(c_name)
         if not index:
-            continue
+            # Fail loudly: a missing index otherwise looks like "0 occurrences".
+            sys.stderr.write(f"Greek index for {c_name} missing in data/: run `make build-index`\n")
+            sys.exit(1)
             
         lemmas_map = index["lemmas"]
         verses_map = index["verses"]

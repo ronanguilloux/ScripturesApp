@@ -71,7 +71,7 @@ def test_search_all():
     """Verify combined search."""
     lemma = "θεός" # God, common in both
     # Increase limit to capture NT results which come after LXX (OT) in canonical order
-    results = find_in_index(lemma, lemma, "all", 2000)
+    results = find_in_index(lemma, lemma, "all", 5000)  # LXX alone has ~2550 θεός verses
     
     has_nt = False
     has_lxx = False
