@@ -104,3 +104,11 @@ non-conforming wheel.
 - If the upstream wheel is eventually fixed to use a valid version
   string, the pip fallback line can be replaced with a standard
   `$(UV) pip install --no-deps "..."`.
+
+## Update
+
+The pip fallback is gone. `make install` now creates the venv with a plain
+`uv venv` (no `--seed`), downloads the wheel once to
+`/tmp/grc_odycy_joint_sm-0.7.0-py3-none-any.whl`, a file name with a valid
+version, and installs it with `uv pip install --no-deps`. This is Option C
+without the vendoring: the renamed wheel lives in `/tmp`, not in git.

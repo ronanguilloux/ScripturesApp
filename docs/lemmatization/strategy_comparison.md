@@ -1,5 +1,9 @@
 # Lemmatization Strategy Comparison
 
+> **Status: implemented.** The hybrid TF-first strategy recommended below is what
+> `smart_lemmatize` (`src/application/workers/find_worker.py`) does today. "Current" and
+> "Proposed" are the labels used when this comparison was written.
+
 ## Overview
 
 This document compares two approaches for handling Greek lemmatization in the presence of monotonic/unaccented input when using a polytonic-trained model (OdyCy).
@@ -15,7 +19,7 @@ This document compares two approaches for handling Greek lemmatization in the pr
 
 ### Key Features
 - Uses OdyCy as primary lemmatizer
-- Leverages `odycy_alignment.json` (9,677 corpus-wide corrections)
+- Leverages `odycy_alignment.json` (9,678 corpus-wide corrections)
 - Polytonic restoration attempts to "fix" monotonic input for OdyCy
 - Fuzzy matching (movable nu, ending swaps like -αν → -ον)
 - Text-Fabric is fallback validator, not primary source
@@ -64,7 +68,7 @@ Input: είληφα (monotonic)
 | **NT Accuracy** | ~90% measured | ~100% expected (TF is authoritative) |
 | **Speed** | 150-200ms | 50-100ms expected |
 | **Unknown Forms** | Handles via OdyCy ML | Requires fallback to OdyCy |
-| **LXX Support** | Works (via OdyCy) | Limited (TF lacks lemma features) |
+| **LXX Support** | Works (via OdyCy) | Works: LXX carries Greek lemmas in `lex_utf8` |
 
 ## Similarities
 
@@ -107,7 +111,7 @@ Both approaches:
 
 ### Weaknesses of Proposed Approach
 ⚠️ **Loses OdyCy's Intelligence:** No morphological analysis for unknowns  
-⚠️ **LXX Challenge:** TF lacks lemma features for Septuagint  
+⚠️ ~~**LXX Challenge:** TF lacks lemma features for Septuagint~~ (wrong: LXX has `lex_utf8`, used by `scripts/build/build_greek_index.py`)  
 ⚠️ **Requires Completeness:** Assumes TF index is comprehensive
 
 ## Optimal Hybrid Strategy
@@ -158,6 +162,5 @@ This preserves the robustness of the current system while optimizing the common 
 ## References
 
 - Current implementation: `src/application/workers/find_worker.py::smart_lemmatize`
-- Alignment map: `data/odycy_alignment.json` (9,677 corrections)
-- Accuracy analysis: `docs/lemmatization/accuracy_report.md`
+- Alignment map: `data/odycy_alignment.json` (9,678 corrections)
 - OdyCy model: `grc_odycy_joint_sm` (Ancient Greek NLP)

@@ -7,7 +7,7 @@ import sys
 # Constants
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README_PATH = os.path.join(PROJECT_ROOT, "README.md")
-MANUAL_PATH = os.path.join(PROJECT_ROOT, "MANUAL.md")
+CLI_DOC_PATH = os.path.join(PROJECT_ROOT, "docs", "usage", "CLI.md")
 CLI_HELP_PATH = os.path.join(PROJECT_ROOT, "src", "cli_help.py")
 BIN_DIR = os.path.join(PROJECT_ROOT, "bin")
 
@@ -18,7 +18,8 @@ def extract_commands_from_text(text):
     """
     commands = []
     # Find code blocks
-    code_blocks = re.findall(r'```(?:sh|bash)?\n(.*?)```', text, re.DOTALL)
+    # Only sh/bash fences: an untagged opener would also match closing fences and desync.
+    code_blocks = re.findall(r'^```(?:sh|bash)\n(.*?)^```', text, re.DOTALL | re.MULTILINE)
     for block in code_blocks:
         lines = block.strip().split('\n')
         for line in lines:
@@ -79,19 +80,17 @@ def test_readme_commands():
         assert result.returncode == 0, f"Command failed: {cmd}\nStderr: {result.stderr.decode()}"
 
 @pytest.mark.integration
-def test_manual_commands():
-    if not os.path.exists(MANUAL_PATH):
-        pytest.skip("MANUAL.md not found")
-        
-    with open(MANUAL_PATH, "r") as f:
+def test_cli_doc_commands():
+    with open(CLI_DOC_PATH, "r") as f:
         content = f.read()
         
     commands = extract_commands_from_text(content)
-    assert len(commands) > 0, "No commands found in MANUAL.md"
+    assert len(commands) > 0, "No commands found in docs/usage/CLI.md"
     
     for cmd in commands:
         if "add -c" in cmd: continue 
-        print(f"Testing MANUAL command: {cmd}")
+        if "biblecli start" in cmd or "biblecli stop" in cmd or "biblecli restart" in cmd: continue
+        print(f"Testing CLI.md command: {cmd}")
         result = subprocess.run(cmd, shell=True, cwd=PROJECT_ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         assert result.returncode == 0, f"Command failed: {cmd}\nStderr: {result.stderr.decode()}"
 

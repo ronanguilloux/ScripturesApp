@@ -71,22 +71,22 @@ The expected output structure for all TOB, BJ or NAV once converted should all l
     └── ...
 ```
 
-> [!TIP for hackers]
-> Since you don't need word-level analysis, the converter scripts make the "slot" (the smallest unit) a full **verse**. This simplifies the script significantly as you don't need to split text and manage trailing spaces. Note that Text-Fabric could be used to create a word-level analysis, but it is not required for the `biblecli` command.
+> [!TIP]
+> For hackers: since you don't need word-level analysis, the converter scripts make the "slot" (the smallest unit) a full **verse**. This simplifies the script significantly as you don't need to split text and manage trailing spaces. Note that Text-Fabric could be used to create a word-level analysis, but it is not required for the `biblecli` command.
 
 ## 1. Traduction Œcumenique de la Bible (TOB)
 
 Due to copyright, you must provide your own copy.
 
 1. **Acquire a TOB Bible EPUB version** [here](https://e-librairie.leclerc/product/9782853002011_9782853002011_2/la-traduction-oecumenique-de-la-bible-tob-a-notes-essentielles) as your personal digital copy for private usage.
-2. **Rename** the EPUB file so that its extention becomes `.zip` - like: from `tob.epub` to `tob.zip`. These EPUBs are usually DRM-free.
-3.  **Unzip** the EPUB archive in the same place. Note that unzippping from macOS using the native right-click tool won't help here. You'll need to use the command line tool `unzip`.
+2. **Rename** the EPUB file so that its extension becomes `.zip` - like: from `tob.epub` to `tob.zip`. These EPUBs are usually DRM-free.
+3. **Unzip** the EPUB archive in the same place. Note that unzipping from macOS using the native right-click tool won't help here. You'll need to use the command line tool `unzip`.
     *  `unzip [EPUB_FILE]`
     *  This extracts all files in the same directory as the ZIP file: `./epubs/input/TOB/`
-3.  **Convert**:
+4. **Convert**:
     * Run the provided script `scripts/converters/convert_tob_epub.py` - The script assumes the unzipping of the EPUB has already created a `epubs/input/TOB/OPS` folder.
     *   The script generates files in: `./epubs/output/TOB/1.0/`
-3.  **Install**:
+5. **Install**:
     *   Manually copy, or move, the generated files to their final destination `~/text-fabric-data/TOB/1.0/`.
 
 ## 2. Bible de Jérusalem (BJ)

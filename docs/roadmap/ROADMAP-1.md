@@ -1,3 +1,7 @@
+# Roadmap 1: OdyCy features for the `greek` command
+
+**Status:** proposal, not implemented. `biblecli greek` exists and prints, for each token, its lemma, part of speech, morphology tags, dependency and, when OdyCy finds one, its entity type. None of the features below ships as described (no `--similar` option, no syntax tree, no paradigm summary, no corpus frequency).
+
 I have explored the capabilities of SpaCy and OdyCy for Ancient Greek. Here is my Prescription for enhancing the greek command. Please review and validate which features you would like me to implement.
 
 1. Semantic Similarity ("Related Words")
