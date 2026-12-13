@@ -181,6 +181,10 @@ class BookNormalizer:
              except ValueError:
                  pass
         
+        # Psalm 151 is cited "Ps 151:N" but stored as a book of its own (PS2), chapter 1
+        if book_code == 'PSA' and chapter == 151:
+            book_code, chapter = 'PS2', 1
+
         if chapter > 0:
             std_str = f"{book_code}.{chapter}.{verse}" if verse > 0 else f"{book_code}.{chapter}"
             return (book_code, chapter, verse, std_str)

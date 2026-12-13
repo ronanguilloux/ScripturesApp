@@ -103,3 +103,18 @@ def test_normalization_spaces_in_book_names(normalizer):
     assert res is not None
     assert res[0] == "1SA"
 
+
+def test_apocrypha_references(normalizer):
+    # Books of the NRSV Apocrypha that are not in TOB/BJ, English and French forms
+    cases = {
+        "Add Esth 11:2": "ESG.11.2", "Est gr 3:13": "ESG.3.13",
+        "Let Jer 1:3": "LJE.1.3", "Pr Azar 1:1": "S3Y.1.1", "Sus 1:2": "SUS.1.2",
+        "Bel 1:1": "BEL.1.1", "1 Esd 1:1": "1ES.1.1", "3 Esd 1:1": "1ES.1.1",
+        "Pr Man 1:5": "MAN.1.5", "3 Macc 2:1": "3MA.2.1", "2 Esd 3:1": "2ES.3.1",
+        "4 Esd 3:1": "2ES.3.1", "4 Macc 1:1": "4MA.1.1",
+        "Ps 151:1": "PS2.1.1", "Ps 151": "PS2.1",
+        "Esd 1:1": "EZR.1.1", "Est 1:1": "EST.1.1", "Ps 150:6": "PSA.150.6",
+    }
+    for ref, expected in cases.items():
+        res = normalizer.normalize_reference(ref)
+        assert res is not None and res[3] == expected, (ref, res)

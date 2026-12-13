@@ -1137,6 +1137,163 @@
                 ],
                 "bj": "Baruch"
             }
+        },
+        "ESG": {
+            "en": {
+                "label": "Esther (Greek)",
+                "abbreviations": [
+                    "Add Esth",
+                    "Gk Esth"
+                ]
+            },
+            "fr": {
+                "label": "Esther grec",
+                "abbreviations": [
+                    "Est gr"
+                ]
+            }
+        },
+        "LJE": {
+            "en": {
+                "label": "Letter of Jeremiah",
+                "abbreviations": [
+                    "Let Jer",
+                    "Ep Jer"
+                ]
+            },
+            "fr": {
+                "label": "Lettre de Jérémie",
+                "abbreviations": [
+                    "Lt Jr"
+                ]
+            }
+        },
+        "S3Y": {
+            "en": {
+                "label": "Prayer of Azariah and the Song of the Three Jews",
+                "abbreviations": [
+                    "Pr Azar",
+                    "Sg Three"
+                ]
+            },
+            "fr": {
+                "label": "Prière d'Azarias et Cantique des trois jeunes gens",
+                "abbreviations": [
+                    "Az"
+                ]
+            }
+        },
+        "SUS": {
+            "en": {
+                "label": "Susanna",
+                "abbreviations": [
+                    "Sus"
+                ]
+            },
+            "fr": {
+                "label": "Suzanne",
+                "abbreviations": [
+                    "Suz"
+                ]
+            }
+        },
+        "BEL": {
+            "en": {
+                "label": "Bel and the Dragon",
+                "abbreviations": [
+                    "Bel"
+                ]
+            },
+            "fr": {
+                "label": "Bel et le Dragon",
+                "abbreviations": [
+                    "Bel"
+                ]
+            }
+        },
+        "1ES": {
+            "en": {
+                "label": "1 Esdras",
+                "abbreviations": [
+                    "1 Esd"
+                ]
+            },
+            "fr": {
+                "label": "3 Esdras",
+                "abbreviations": [
+                    "3 Esd"
+                ]
+            }
+        },
+        "MAN": {
+            "en": {
+                "label": "Prayer of Manasseh",
+                "abbreviations": [
+                    "Pr Man"
+                ]
+            },
+            "fr": {
+                "label": "Prière de Manassé",
+                "abbreviations": [
+                    "Pr Ma"
+                ]
+            }
+        },
+        "PS2": {
+            "en": {
+                "label": "Psalm 151",
+                "abbreviations": [
+                    "Ps151"
+                ]
+            },
+            "fr": {
+                "label": "Psaume 151",
+                "abbreviations": [
+                    "Ps151"
+                ]
+            }
+        },
+        "3MA": {
+            "en": {
+                "label": "3 Maccabees",
+                "abbreviations": [
+                    "3 Macc"
+                ]
+            },
+            "fr": {
+                "label": "3 Macchabées",
+                "abbreviations": [
+                    "3 M"
+                ]
+            }
+        },
+        "2ES": {
+            "en": {
+                "label": "2 Esdras",
+                "abbreviations": [
+                    "2 Esd"
+                ]
+            },
+            "fr": {
+                "label": "4 Esdras",
+                "abbreviations": [
+                    "4 Esd"
+                ]
+            }
+        },
+        "4MA": {
+            "en": {
+                "label": "4 Maccabees",
+                "abbreviations": [
+                    "4 Macc"
+                ]
+            },
+            "fr": {
+                "label": "4 Macchabées",
+                "abbreviations": [
+                    "4 M"
+                ]
+            }
         }
     }
 }
