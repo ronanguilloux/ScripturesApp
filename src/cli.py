@@ -22,7 +22,7 @@ app = typer.Typer(help="ScripturesApp - Modern Python Bible Reader", context_set
 def main(
     ctx: typer.Context,
     reference: Annotated[Optional[str], typer.Argument(help="Bible reference (e.g. 'Gn 1:1')")] = None,
-    translations: Annotated[Optional[List[str]], typer.Option("--tr", "-tr", "-t", help="Translations to show (en, fr, gr, hb, ar)")] = None,
+    translations: Annotated[Optional[List[str]], typer.Option("--tr", "-tr", "-t", help="Translations to show (en, fr, gr, hb, ar, nrsv)")] = None,
     version: Annotated[str, typer.Option("--version", "-v", help="Primary version for lookup (N1904, LXX, BHSA)")] = "N1904",
     french_version: Annotated[Optional[str], typer.Option("--bible", "-b", help="French version (tob, bj)")] = None,
     show_crossrefs: Annotated[bool, typer.Option("--crossref", "-c", help="Show cross references")] = False,
@@ -44,6 +44,7 @@ def main(
         - French Traduction Œcumenique de la Bible (TOB)
         - Bible de Jérusalem (BJ)
         - New Arabic Version (NAV)
+        - NRSV Updated Edition (NRSV), from The New Oxford Annotated Bible
         - English Berean Interlinear Bible
 
         It features smart lazy-loading of datasets, verse-level cross-references,
@@ -125,7 +126,7 @@ def main(
     if translations is None: translations = []
     if extra_args:
         # Check if they are languages
-        valid_langs = ["en", "fr", "gr", "hb", "ar", "tob", "bj", "nav", "lxx", "bhsa", "n1904"]
+        valid_langs = ["en", "fr", "gr", "hb", "ar", "tob", "bj", "nav", "nrsv", "lxx", "bhsa", "n1904"]
         for arg in extra_args:
              if arg.lower() in valid_langs:
                  translations.append(arg)
@@ -182,8 +183,8 @@ def main(
         
         # English Header Logic
         is_english_active = False
-        if translations and 'en' in [t.lower() for t in translations]: is_english_active = True
-        if item.primary.version == "N1904_EN": is_english_active = True
+        if translations and {'en', 'nrsv'} & {t.lower() for t in translations}: is_english_active = True
+        if item.primary.version in ("N1904_EN", "NRSV"): is_english_active = True
         
         if is_english_active and not is_french_active: 
              code = main_v.book_code

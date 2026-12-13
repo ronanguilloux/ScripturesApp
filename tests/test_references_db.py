@@ -97,3 +97,23 @@ def test_get_references_by_book(db, temp_data_dir):
     mat_refs = db.get_references("MAT")
     assert "MAT.1.1" in mat_refs
     assert "JHN.1.1" not in mat_refs
+
+def test_load_all_reads_extra_glob(temp_data_dir, normalizer):
+    # Notes kept outside the repo (~/text-fabric-data/*/notes) load like data/ ones
+    notes_dir = tempfile.mkdtemp()
+    try:
+        with open(os.path.join(notes_dir, "references_ot_noab.json"), "w") as f:
+            json.dump({"cross_references": [{"source": "GEN.1.1", "notes": "1.1: A note",
+                       "relations": [{"target": "JHN.1.1", "type": "parallel", "note": ""}]}]}, f)
+        db = ReferenceDatabase(temp_data_dir, normalizer,
+                               extra_glob=os.path.join(notes_dir, "references_*.json"))
+        db.add_relation("personal", "Gn 1:1", "Mt 1:1")
+
+        db.load_all(source_filter="noab")
+        assert db.in_memory_refs["GEN.1.1"]["notes"] == ["1.1: A note"]
+        assert [r["target"] for r in db.in_memory_refs["GEN.1.1"]["relations"]] == ["JHN.1.1"]
+
+        db.load_all()
+        assert len(db.in_memory_refs["GEN.1.1"]["relations"]) == 2
+    finally:
+        shutil.rmtree(notes_dir)

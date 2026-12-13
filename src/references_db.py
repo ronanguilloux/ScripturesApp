@@ -3,9 +3,14 @@ import os
 import glob
 from collections import defaultdict
 
+# Notes built from personal, copyrighted sources (e.g. the New Oxford Annotated Bible)
+# live next to their Text-Fabric dataset, outside this public repository.
+USER_NOTES_GLOB = os.path.expanduser("~/text-fabric-data/*/notes/references_*.json")
+
 class ReferenceDatabase:
-    def __init__(self, data_dir, normalizer):
+    def __init__(self, data_dir, normalizer, extra_glob=None):
         self.data_dir = data_dir
+        self.extra_glob = extra_glob
         self.normalizer = normalizer
         # Structure: source_key -> {"notes": [], "relations": []}
         self.in_memory_refs = defaultdict(lambda: {"notes": [], "relations": []})
@@ -29,6 +34,8 @@ class ReferenceDatabase:
         
         # Better approach: Glob ALL files, then filter by scope/source
         all_json = glob.glob(os.path.join(self.data_dir, "references_*.json"))
+        if self.extra_glob:
+            all_json += glob.glob(self.extra_glob)
         
         for file_path in all_json:
             filename = os.path.basename(file_path)
@@ -61,16 +68,17 @@ class ReferenceDatabase:
                 if source_filter.lower() not in filename.lower():
                     continue
             
-            files_to_load.append(filename)
+            files_to_load.append(file_path)
             
         # Fallback/Safety: If explicit source requested but not found via glob?
         # (e.g. file doesn't exist yet but user wants it loaded? No, we only load existing)
             
-        for filename in files_to_load:
-            self._load_file(filename)
+        for file_path in files_to_load:
+            self._load_file(file_path)
 
-    def _load_file(self, filename):
-        path = os.path.join(self.data_dir, filename)
+    def _load_file(self, path):
+        # path as globbed by load_all (data_dir or extra_glob)
+        filename = os.path.basename(path)
         if not os.path.exists(path):
             # Fallback check
             if "openbible" in filename:

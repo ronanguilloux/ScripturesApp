@@ -2,7 +2,7 @@ import os
 import contextlib
 from src.adapters.text_fabric_adapter import TextFabricAdapter
 from src.adapters.local_nlp_adapter import LocalNLPAdapter
-from src.references_db import ReferenceDatabase
+from src.references_db import ReferenceDatabase, USER_NOTES_GLOB
 from tf.app import use
 
 class DependencyContainer:
@@ -51,5 +51,5 @@ class DependencyContainer:
         if cls._ref_db:
              return cls._ref_db
         adapter = cls.get_bible_adapter()
-        cls._ref_db = ReferenceDatabase(adapter.data_dir, adapter.normalizer)
+        cls._ref_db = ReferenceDatabase(adapter.data_dir, adapter.normalizer, extra_glob=USER_NOTES_GLOB)
         return cls._ref_db

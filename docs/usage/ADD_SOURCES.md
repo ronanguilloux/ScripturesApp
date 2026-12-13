@@ -24,6 +24,8 @@ The expected input structure, at first, should look like this:
     └── bj.epub.zip
 ./epubs/input/NAV
     └── ar-Aranav-New-Arabic-Ketab-el-hayat.xml
+./epubs/input/NRSV/
+    └── noab.epub.zip
 ```
 
 The expected input structure, after unzipping, should look like this:
@@ -72,7 +74,7 @@ The expected output structure for all TOB, BJ or NAV once converted should all l
 ```
 
 > [!TIP]
-> For hackers: since you don't need word-level analysis, the converter scripts make the "slot" (the smallest unit) a full **verse**. This simplifies the script significantly as you don't need to split text and manage trailing spaces. Note that Text-Fabric could be used to create a word-level analysis, but it is not required for the `biblecli` command.
+> For hackers: the converter scripts make the "slot" (the smallest unit) a **word**, obtained by splitting each verse on whitespace, punctuation included. There is no linguistic tokenization: `biblecli` only needs book, chapter and verse nodes, and rebuilds a verse's text from its words.
 
 ## 1. Traduction Œcumenique de la Bible (TOB)
 
@@ -110,6 +112,117 @@ We provide a converter script for the Zefania XML version of it, found on Github
     *   Run `python3 scripts/converters/convert_nav_xml.py`.
 3.  **Install**:
     *   Move the output directory content from `epubs/output/NAV/1.0` into `~/text-fabric-data/NAV/1.0`.
+
+## 4. The New Oxford Annotated Bible, NRSV Updated Edition (NRSV)
+
+Due to copyright, you must provide your own copy of *The New Oxford Annotated Bible: New Revised Standard Version with the Apocrypha*, 6th edition (Oxford University Press; Michael D. Coogan, Marc Z. Brettler et al., eds.). Despite the title, this edition prints the **NRSV Updated Edition** (NRSVue, 2021), with the Apocrypha. The dataset is still called `NRSV`.
+
+The same converter extracts the Bible text **and** the edition's notes (study notes and textual notes), each tied to its verse. See [Study notes and textual notes](#study-notes-and-textual-notes) below.
+
+### Which EPUB file to use
+
+Shops do not all deliver the same file. Kobo, or a copy that went through Calibre, can give you a **Kobo "kepub"**. It holds the same text, but each sentence is wrapped in a `<span class="koboSpan">`, and the archive gains `js/kobo.js`, `rights.xml` (only a Kobo timestamp, not DRM) and `META-INF/calibre_bookmarks.txt`. Use the **plain EPUB**: it is half the size, and it is the file the converter was written and checked against. The kepub has not been tested.
+
+Check before you start:
+```sh
+unzip -l your-file.epub | grep -E 'kobo.js|rights.xml|encryption.xml'
+```
+- No output: plain EPUB, use it.
+- `kobo.js` / `rights.xml`: Kobo kepub, look for the plain EPUB instead.
+- `META-INF/encryption.xml`: the file is DRM-encrypted and cannot be converted.
+
+### Steps
+
+1. **Copy** the EPUB to `epubs/input/NRSV/noab.epub.zip`.
+2. **Unzip** it in place, with the command-line `unzip`:
+    ```sh
+    cd epubs/input/NRSV && unzip noab.epub.zip && cd -
+    ```
+    Expected structure:
+    ```
+    ./epubs/input/NRSV/
+    ├── noab.epub.zip
+    ├── mimetype
+    ├── META-INF/
+    │   └── container.xml
+    └── OEBPS/
+        ├── content.opf
+        ├── images/
+        ├── A000_Cover.xhtml … A013_FM_halftitle.xhtml   (front matter)
+        ├── Ch00_Coogan_Bible.xhtml … Ch93_Coogan_Bible.xhtml
+        └── EM01_Coogan_Bible.xhtml … EM04_Coogan_Bible.xhtml
+    ```
+3. **Convert**, from the project root:
+    ```sh
+    python3 scripts/converters/convert_nrsv_epub.py
+    ```
+    It runs in a few seconds and checks its own output: 84 books, known verses, note counts, references. It stops with an `AssertionError` if the EPUB does not have the layout it expects. It then prints a report and writes:
+    ```
+    ./epubs/output/NRSV/1.0/     Text-Fabric dataset (otype.tf, text.tf, book.tf, ...)
+    ./epubs/output/NRSV/notes/   noab_notes.json, references_ot_noab.json, references_nt_noab.json
+    ```
+4. **Install**:
+    ```sh
+    mkdir -p ~/text-fabric-data/NRSV/1.0 ~/text-fabric-data/NRSV/notes
+    cp epubs/output/NRSV/1.0/* ~/text-fabric-data/NRSV/1.0/
+    cp epubs/output/NRSV/notes/* ~/text-fabric-data/NRSV/notes/
+    ```
+5. **Use**:
+    ```sh
+    biblecli "Ps 23" -t nrsv              # NRSV only
+    biblecli "Gen 1:1" -t hb -t nrsv      # beside the Hebrew
+    biblecli "Gen 1:1" -c -s noab         # Oxford study notes and their cross-references
+    biblecli "Gen 1:1" -c -f -s noab      # same, with the text of each reference
+    ```
+    The books that TOB and BJ do not have are typed with these abbreviations (English / French): `Add Esth` or `Gk Esth` / `Est gr` (Greek Esther, Vulgate chapters 11–16 for the Additions), `Let Jer` / `Lt Jr`, `Pr Azar` / `Az`, `Sus` / `Suz`, `Bel`, `1 Esd` / `3 Esd`, `2 Esd` / `4 Esd`, `Pr Man` / `Pr Ma`, `3 Macc` / `3 M`, `4 Macc` / `4 M`, and `Ps 151:1` for Psalm 151.
+
+### How the converter reads this edition
+
+For maintainers. This is what `scripts/converters/convert_nrsv_epub.py` relies on:
+
+- **One biblical book per `ChNN_Coogan_Bible.xhtml` file**, mapped to a book code by `FILE_TO_CODE`. The files titled "INTRODUCTION TO …" also hold the first book of their section (Ch01 Genesis, Ch06 Joshua, Ch18 Job, Ch23 Isaiah, Ch40 Tobit, Ch59 Matthew, Ch64 Romans, Ch73 1 Timothy). Ch00, Ch47 (introduction to the Additions to Daniel), Ch58a, Ch85a and Ch86–Ch93 (articles, tables) hold no biblical text.
+- **Every verse carries an anchor** `id="ChNN_Coogan_Bible_fn{chapter}_{verse}"`, with an underscore. Book, chapter and verse come from these anchors, never from the numbers printed in the text.
+- **`<!--startfn/-->`**, once per book, marks the end of the Bible text. What follows is study notes.
+- **Not part of the verse text**: book introductions, headings, Psalm superscriptions (*A Psalm of David…*), centred labels ("Addition B", "Heb adds:"), boxed essays and figures, textual-note calls. `LORD` (small caps in the book) is written in capitals.
+- **Versification** is the NRSVue's English one: Ps 3:1 is "O LORD, how many are my foes!".
+- Special cases handled by the script:
+  - **Greek Esther** prints its Additions (chapters 11–16) inside chapters 1–10. Text-Fabric chapters must be contiguous, so the book is stored in numeric (Vulgate/KJV) order.
+  - **John 7:53 / 8:1** and **Revelation 12:18 / 13:1**: the EPUB has no anchor where the new chapter starts, so the script splits these two verses on their known first words (`STRADDLE`).
+  - **Verses the NRSVue omits**, which keep an empty anchor (Sir 11:15, Greek Esther 5:1 and 11:1), are left out.
+
+### Study notes and textual notes
+
+The same run extracts:
+- **18,379 study notes**, the Oxford annotations, e.g. *"1.1–2.3: Creation culminating in Sabbath. This Priestly account…"*;
+- **6,136 textual notes**, the NRSVue footnotes, e.g. *"[a] 1.1 Or In the beginning God created"*;
+- **33,663 cross-references** found in them.
+
+**Where they are kept.** These notes are copyrighted and this repository is public, so they never go into `data/`. The script writes them to `epubs/output/NRSV/notes/` (ignored by git), and you install them in `~/text-fabric-data/NRSV/notes/`, next to the text. `src/references_db.py` reads every `~/text-fabric-data/*/notes/references_*.json` in addition to `data/references_*.json`. Any other source can put its notes there too.
+
+**Two files, two uses:**
+- `references_ot_noab.json` / `references_nt_noab.json` use the same format as the TOB notes. `biblecli -c` shows them today, and `-s noab` filters them. Without `-s`, they are mixed with the other sources (TOB, OpenBible, personal collections).
+- `noab_notes.json` keeps everything, for a future "study note" object:
+    ```json
+    {"id": "GEN.sn.0004", "kind": "study", "book": "GEN",
+     "start": "GEN.1.1", "end": "GEN.1.1", "title": null, "label": null,
+     "text": "1.1: As indicated in the NRSVue translation and text note *1, scholars differ…",
+     "refs": ["GEN.2.4-6", "2MA.7.28"]}
+    ```
+    `kind` is `study` or `textual` (with `label`, the footnote letter). Nested notes (1.1–11.26 ⊃ 1.1–6.4 ⊃ 1.1–2.3 ⊃ 1.1) can be rebuilt from `start` and `end`. A range within a chapter is written `GEN.5.1-28`, and a range across chapters `GEN.1.1-GEN.2.3`.
+
+**How notes are tied to verses.** Each study note opens with a bold lemma (`1.1–2.3:`), and every reference in it is a hyperlink to a verse anchor. Nothing is guessed from abbreviations. The **link targets, however, are unreliable**: the publisher's link generator tracks a "current chapter" and often gets it wrong. "v. 4" points to chapter 4 verse 1, sometimes in another book; sub-lemma "24:" in Proverbs 6 points to 24:1; a run of 1 Samuel 11 notes points into chapter 10. The **link text** is always right, so the script reads it as a reader would:
+- a "C.V" sets the chapter;
+- a book name, taken from the link target, sets the book;
+- a bare number is a verse in the current chapter;
+- "v./vv. N" is a verse of the note's own chapter;
+- a bare sub-lemma lower than the previous one has moved on to the next chapter.
+
+Candidate positions are checked against the verses that actually exist. The report counts the lemmas re-targeted this way (188), and the references that still point at a verse the NRSVue does not have (46, from typos or Hebrew numbering in the notes themselves).
+
+**Known limits:**
+- About 60 sub-lemmas are not bold in the EPUB (some Psalms, Genesis, Mark). They stay inside their parent note's text, but their references are re-targeted.
+- 7 lemmas have no verse (chiasm labels A:, B:… in Leviticus, "The shorter ending:" in Mark, "[36]:" in Luke). Their text stays in the previous note.
+- Book introductions, boxed essays and the general articles are not extracted. The same parser could pick them up later.
 
 # <a name="tf">Explain me Text-Fabric</a>
 

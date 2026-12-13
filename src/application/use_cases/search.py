@@ -216,7 +216,7 @@ class SearchBibleUseCase:
             elif t == 'en': candidates.append('N1904_EN')
             elif t == 'fr': candidates.append((french_version or 'tob').upper())
             elif t == 'ar': candidates.append('NAV')
-            elif t in ['tob', 'bj', 'nav', 'lxx', 'bhsa', 'n1904']: candidates.append(t.upper())
+            elif t in ['tob', 'bj', 'nav', 'nrsv', 'lxx', 'bhsa', 'n1904']: candidates.append(t.upper())
             
         best = None
         if not is_nt and 'BHSA' in candidates: best = 'BHSA'
@@ -228,7 +228,7 @@ class SearchBibleUseCase:
         
         if not best:
              for c in candidates:
-                 if c in ['TOB', 'BJ']: 
+                 if c in ['TOB', 'BJ', 'NRSV']: 
                      best = c
                      break
         if not best and 'NAV' in candidates: best = 'NAV'
@@ -264,7 +264,7 @@ class SearchBibleUseCase:
                          elif t == 'gr': v_code = 'N1904' if is_nt else 'LXX'
                          elif t == 'hb': v_code = 'BHSA'
                          elif t == 'ar': v_code = 'NAV'
-                         elif t in ['tob', 'bj', 'nav', 'lxx', 'bhsa', 'n1904']: v_code = t.upper()
+                         elif t in ['tob', 'bj', 'nav', 'nrsv', 'lxx', 'bhsa', 'n1904']: v_code = t.upper()
                          
                          if v_code and v_code != primary_v:
                              vers_to_fetch.append(v_code)
@@ -445,7 +445,7 @@ class SearchBibleUseCase:
                                      elif t == 'gr': v_c = 'N1904' if is_target_nt else 'LXX'
                                      elif t == 'hb': v_c = 'BHSA'
                                      elif t == 'ar': v_c = 'NAV'
-                                     elif t in ['tob', 'bj', 'nav', 'lxx', 'bhsa', 'n1904']: v_c = t.upper()
+                                     elif t in ['tob', 'bj', 'nav', 'nrsv', 'lxx', 'bhsa', 'n1904']: v_c = t.upper()
                                      
                                      if v_c:
                                           if v_c == 'BHSA' and is_target_nt: continue

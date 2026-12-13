@@ -12,7 +12,7 @@ from src.domain.models import Verse, Book, VerseCrossReferences, Language
 from src.book_normalizer import BookNormalizer
 
 class TextFabricAdapter(BibleProvider, MetadataProvider):
-    def __init__(self, data_dir: str, n1904_provider=None, lxx_provider=None, bhsa_provider=None, tob_provider=None, bj_provider=None, nav_provider=None):
+    def __init__(self, data_dir: str, n1904_provider=None, lxx_provider=None, bhsa_provider=None, tob_provider=None, bj_provider=None, nav_provider=None, nrsv_provider=None):
         self.data_dir = data_dir
         self.normalizer = BookNormalizer(data_dir)
         
@@ -23,6 +23,7 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
         self._tob_provider = tob_provider
         self._bj_provider = bj_provider
         self._nav_provider = nav_provider
+        self._nrsv_provider = nrsv_provider
 
         # Lazy loading state (cache)
         self._n1904_app = None
@@ -31,11 +32,13 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
         self._tob_api = None
         self._bj_api = None
         self._nav_api = None 
+        self._nrsv_api = None
         
         # Paths (should be injected via config, but hardcoded for now matching main.py)
         self.tob_dir = os.path.expanduser("~/text-fabric-data/TOB/1.0/")
         self.bj_dir = os.path.expanduser("~/text-fabric-data/BJ/1.0/")
         self.nav_dir = os.path.expanduser("~/text-fabric-data/NAV/1.0/")
+        self.nrsv_dir = os.path.expanduser("~/text-fabric-data/NRSV/1.0/")
         self.lxx_dir = os.path.expanduser("~/text-fabric-data/github/CenterBLC/LXX/tf/1935")
 
     # --- Lazy Loaders ---
@@ -130,6 +133,23 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
         return self._bj_api
 
     @property
+    def nrsv_api(self):
+        if not self._nrsv_api:
+            if self._nrsv_provider:
+                self._nrsv_api = self._nrsv_provider()
+
+            if not self._nrsv_api:
+                 if os.path.exists(self.nrsv_dir):
+                     with open(os.devnull, 'w') as f, contextlib.redirect_stdout(f):
+                         try:
+                             from tf.fabric import Fabric
+                             TF = Fabric(locations=[self.nrsv_dir], silent=True)
+                             self._nrsv_api = TF.load('text book chapter verse', silent=True)
+                         except Exception:
+                             pass
+        return self._nrsv_api
+
+    @property
     def nav_api(self):
         if not self._nav_api:
             if self._nav_provider:
@@ -180,7 +200,9 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
         elif version.lower() == "tob":
             return self._get_tob_verse(book_code, chapter, verse)
         elif version.lower() == "bj":
-             return self._get_bj_verse(book_code, chapter, verse)
+             return self._get_coded_verse(self.bj_api, "BJ", Language.FRENCH, book_code, chapter, verse)
+        elif version.lower() == "nrsv":
+             return self._get_coded_verse(self.nrsv_api, "NRSV", Language.ENGLISH, book_code, chapter, verse)
         elif version.lower() == "nav":
              return self._get_nav_verse(book_code, chapter, verse)
         return None
@@ -538,12 +560,10 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
             node=node
         )
 
-    def _get_bj_verse(self, book_code: str, chapter: int, verse: int) -> Optional[Verse]:
-        api = self.bj_api
+    def _get_coded_verse(self, api, version: str, language: Language, book_code: str, chapter: int, verse: int) -> Optional[Verse]:
+        # Datasets whose 'book' feature is the book code ("GEN"): BJ, NRSV
         if not api: return None
-        F, L = api.F, api.L
-        
-        # BJ uses CODES as book feature (e.g. "GEN") (Verified by debug script)
+
         node = api.T.nodeFromSection((book_code, int(chapter), int(verse)))
         
         if not node or not isinstance(node, int): return None
@@ -559,8 +579,8 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
             chapter=chapter,
             verse=verse,
             text=text,
-            language=Language.FRENCH,
-            version="BJ",
+            language=language,
+            version=version,
             node=node
         )
 
@@ -884,7 +904,9 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
         elif version == "TOB":
             return self._get_tob_chapter(book_code, chapter)
         elif version == "BJ":
-            return self._get_bj_chapter(book_code, chapter)
+            return self._get_coded_chapter(self.bj_api, "BJ", Language.FRENCH, book_code, chapter)
+        elif version == "NRSV":
+            return self._get_coded_chapter(self.nrsv_api, "NRSV", Language.ENGLISH, book_code, chapter)
         elif version == "NAV":
              return self._get_nav_chapter(book_code, chapter)
         return []
@@ -1174,8 +1196,7 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
             ))
         return verses
 
-    def _get_bj_chapter(self, book_code: str, chapter: int) -> List[Verse]:
-        api = self.bj_api
+    def _get_coded_chapter(self, api, version: str, language: Language, book_code: str, chapter: int) -> List[Verse]:
         if not api: return []
         
         node = api.T.nodeFromSection((book_code, int(chapter)))
@@ -1193,8 +1214,8 @@ class TextFabricAdapter(BibleProvider, MetadataProvider):
                 chapter=chapter,
                 verse=v_num,
                 text=text,
-                language=Language.FRENCH,
-                version="BJ",
+                language=language,
+                version=version,
                 node=v_node
             ))
         return verses

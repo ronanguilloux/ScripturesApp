@@ -96,7 +96,8 @@ Use the `-t` or `--tr` option to choose the texts shown. Supported:
 - `fr`: French, TOB by default, or BJ with `-b bj`,
 - `gr`: Greek, Nestle 1904 for the NT, Septuagint for the OT,
 - `hb`: Hebrew BHSA (OT),
-- `ar`: Arabic NAV.
+- `ar`: Arabic NAV,
+- `nrsv`: English NRSV Updated Edition, whole Bible with the Apocrypha (needs your own copy of *The New Oxford Annotated Bible*, see [ADD_SOURCES.md](ADD_SOURCES.md#4-the-new-oxford-annotated-bible-nrsv-updated-edition-nrsv)).
 
 When no translation is given, the default depends on the book: Hebrew + Greek + French for the Old Testament, Greek + French for the New Testament.
 
@@ -113,6 +114,12 @@ biblecli "Jn 3:16" -t en
 Show Arabic (NAV):
 ```sh
 biblecli "Gen 1:1" --tr ar
+```
+
+Show the NRSV, alone or beside the Hebrew:
+```sh
+biblecli "Ps 23" -t nrsv
+biblecli "Gen 1:1" -t hb -t nrsv
 ```
 
 Show English, French and ancient Greek:
@@ -175,7 +182,7 @@ Quand vous venez vous présenter devant moi, qui vous demande de fouler mes parv
 En effet, les Pharisiens, comme tous les Juifs, ne mangent pas sans s'être lavé soigneusement les mains, ...
 ```
 
-Filter cross-references by source with `-s` (`tob`, `openbible`, or the name of a personal collection). By default, references from all available sources are aggregated.
+Filter cross-references by source with `-s` (`tob`, `openbible`, `noab` for the New Oxford Annotated Bible study notes, or the name of a personal collection). By default, references from all available sources are aggregated.
 ```sh
 biblecli "Mk 1:1" -f -s tob
 ```

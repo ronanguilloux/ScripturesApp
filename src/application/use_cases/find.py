@@ -82,7 +82,7 @@ class FindWordsUseCase:
                      elif t_code == 'fr': v_code = (french_version or 'tob').upper()
                      elif t_code == 'gr': v_code = 'N1904' if is_nt else 'LXX'
                      elif t_code == 'hb': v_code = 'BHSA' 
-                     elif t_code in ['tob', 'bj', 'nav', 'lxx', 'bhsa', 'n1904']: v_code = t_code.upper()
+                     elif t_code in ['tob', 'bj', 'nav', 'nrsv', 'lxx', 'bhsa', 'n1904']: v_code = t_code.upper()
                      
                      if v_code:
                          try:

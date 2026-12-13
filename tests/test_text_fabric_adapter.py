@@ -134,6 +134,21 @@ def test_bj_fetching(adapter):
     assert verse.text == "Au commencement BJ"
     assert verse.version == "BJ"
 
+def test_nrsv_fetching(adapter):
+    # NRSV is keyed by book code, like BJ, and shares its lookup
+    mock_api = MagicMock()
+    mock_api.T.nodeFromSection.return_value = 70
+    mock_api.T.text.return_value = "When God began to create"
+
+    adapter._nrsv_provider = lambda: mock_api
+
+    verse = adapter.get_verse("GEN", 1, 1, version="nrsv")
+    assert verse is not None
+    assert verse.text == "When God began to create"
+    assert verse.version == "NRSV"
+    assert verse.language == Language.ENGLISH
+    mock_api.T.nodeFromSection.assert_called_with(("GEN", 1, 1))
+
 def test_nav_fetching(adapter):
     mock_api = MagicMock()
     mock_api.T = MagicMock()
