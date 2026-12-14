@@ -45,8 +45,16 @@
 - `biblecli find` ne cherche qu'en grec ou en français (`french_worker.py`, `choices=["bj", "tob"]`). L'index sémantique (`scripts/maintenance/semantic_indexer.py`) ne couvre que TOB et BJ.
 - **À faire :** ajouter un index anglais NRSV, stocké hors du dépôt dans `~/text-fabric-data/indexes/`, comme `french_index.json`.
 
-### 3.3 `-t en` pour l'Ancien Testament
-- `-t en` désigne la Berean Interlinear Bible (N1904_EN), qui ne couvre que le NT : pour l'AT, rien ne s'affiche. On pourrait basculer sur la NRSV pour l'AT quand elle est installée (`search.py`, construction de `candidates`).
+### 3.3 Proposer la NRSV comme traduction anglaise partout, à la place des gloses Berean
+- **Décision du 14/12/2026 :** la traduction anglaise proposée doit être la NRSV, et non plus la Berean Interlinear Bible (`N1904_EN`, des gloses mot à mot du grec, NT seulement : pour l'AT, `-t en` n'affiche rien). Cela vaut pour le CLI, l'app Swift et l'API.
+- Où `en` est relié à `N1904_EN` :
+  - CLI et use cases : `src/application/use_cases/search.py` (construction de `candidates`, vers les lignes 220, 266 et 447), `src/application/use_cases/find.py:81`, et le texte d'aide de `src/cli.py`, qui liste « English Berean Interlinear Bible ».
+  - Adaptateur : `src/adapters/text_fabric_adapter.py` (`version="N1904_EN"`, vers les lignes 267, 366, 898 et 1000). Vérifier si ces gloses servent ailleurs, par exemple pour l'analyse des mots grecs, avant de les retirer.
+  - App Swift : `macos/Sources/BibleApp/Views/ReadView.swift:72` (`Toggle("EN")`).
+  - API : `src/api/main.py`, paramètre `tr`.
+  - `src/application/services.py` contient du code mort qui duplique ces correspondances (voir 4.3) : le supprimer plutôt que le modifier.
+- **À trancher :** la NRSV est sous droits, et donc absente chez qui ne l'a pas installée. Faut-il alors revenir à la Berean, ou ne rien afficher en indiquant comment installer la NRSV ?
+- **Fini quand :** `-t en` (CLI), le bouton EN (app) et `tr=en` (API) affichent la NRSV, pour l'AT comme pour le NT. Les noms de livres suivent alors (voir 2.1).
 
 ## 4. Données et petites corrections
 
@@ -70,3 +78,10 @@ Le rapport de `convert_nrsv_epub.py` donne les chiffres. Défauts connus :
 
 ### 4.5 Raccourci `bin/nrsv` (optionnel)
 - Sur le modèle de `bin/bj`, avec `-t nrsv` au lieu de `-b bj`. À faire seulement si l'utilisateur s'en sert souvent.
+
+## 5. Veille
+
+### 5.1 Étudier le projet Testimonia
+- Dépôt : https://github.com/sammyboi1801/testimonia. Ajouté au TODO le 14/12/2026, pas encore lu.
+- **À faire :** faire l'inventaire de ses fonctionnalités, les comparer à celles de `biblecli`, de l'app et de l'API, et repérer ce qu'on pourrait reprendre. Vérifier sa licence avant de reprendre du code ou des données, et ne rien importer de sous droits (voir les règles en tête de ce fichier).
+- **Fini quand :** une liste des fonctionnalités à reprendre est rédigée, chacune avec son intérêt et une estimation d'effort, et les plus utiles sont ajoutées à ce TODO comme tâches à part entière.
