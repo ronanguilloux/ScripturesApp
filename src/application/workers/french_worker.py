@@ -92,13 +92,11 @@ def main():
     version = args.bible.upper()
     limit = args.limit
     
-    # Locate index
-    # script is in src/application/workers -> src/application -> src -> root
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    index_path = os.path.join(base_dir, "data", "french_index.json")
-    
+    # Holds the full BJ/TOB text (copyrighted): kept outside the public repository
+    index_path = os.path.expanduser("~/text-fabric-data/indexes/french_index.json")
+
     if not os.path.exists(index_path):
-        print(json.dumps({"error": f"Index not found at {index_path}"}))
+        print(json.dumps({"error": f"Index not found at {index_path}. Build it with: python3 scripts/build/build_french_index.py"}))
         sys.exit(1)
         
     try:

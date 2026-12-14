@@ -3,7 +3,7 @@
 build_french_index.py
 
 Generates a JSON index of French Bible verses (BJ, TOB) for fast search.
-Output: data/french_index.json
+Output: ~/text-fabric-data/indexes/french_index.json (copyrighted text, never in the repository)
 
 Structure:
 {
@@ -147,7 +147,9 @@ def main():
         print("BJ data not found or failed to load.")
         
     # Save to file
-    output_path = os.path.join(data_dir, "french_index.json")
+    index_dir = os.path.expanduser("~/text-fabric-data/indexes")
+    os.makedirs(index_dir, exist_ok=True)
+    output_path = os.path.join(index_dir, "french_index.json")
     print(f"Saving index to {output_path}...")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(output_data, f, ensure_ascii=False) # separators=(',', ':') to minify? No need for now.

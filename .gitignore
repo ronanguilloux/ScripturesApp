@@ -14,3 +14,6 @@ epubs/output/**/*
 data/references_*_tob.json
 data/references_*_noab.json
 data/cross_refs_by_book/
+# Full BJ/TOB text indexes live in ~/text-fabric-data/indexes/
+data/french_index.json
+data/bible_vectors.pkl*

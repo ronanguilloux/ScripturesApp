@@ -25,17 +25,8 @@ async def lifespan(app: FastAPI):
     
     # Load Index
     print("Loading index...")
-    # Determine path relative to this file
-    # src/api/semantic_search.py -> src/api -> src -> root
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(os.path.dirname(os.path.dirname(current_dir)))
-    if os.path.basename(project_root) == "src": # Safety check if resolving symlinks weirdly or structure changed
-         project_root = os.path.dirname(project_root)
-    
-    # Actually simpler: just go up 3 levels
-    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-    data_path = os.path.join(project_root, "data", "bible_vectors.pkl")
+    # Holds BJ/TOB verse text (copyrighted): kept outside the public repository
+    data_path = os.path.expanduser("~/text-fabric-data/indexes/bible_vectors.pkl")
     
     import gzip
     gz_path = data_path + ".gz"
@@ -49,7 +40,7 @@ async def lifespan(app: FastAPI):
         with open(data_path, "rb") as f:
             data = pickle.load(f)
     else:
-        print(f"Index not found at {data_path} or .gz. Please run indexer.")
+        print(f"Index not found at {data_path} or .gz. Build it with: python3 scripts/maintenance/semantic_indexer.py")
         model = None
         return
             

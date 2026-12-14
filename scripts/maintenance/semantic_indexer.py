@@ -93,12 +93,10 @@ def main():
     print(f"Encoding took {end_time - start_time:.2f} seconds.")
     
     # Save
-    data_dir = os.path.join(project_root, "data")
-    if not os.path.exists(data_dir):
-        # Fallback if running from weird location
-        data_dir = os.path.join(os.getcwd(), "data")
-        
-    output_path = os.path.join(data_dir, "bible_vectors.pkl")
+    # Holds BJ/TOB verse text (copyrighted): kept outside the public repository
+    index_dir = os.path.expanduser("~/text-fabric-data/indexes")
+    os.makedirs(index_dir, exist_ok=True)
+    output_path = os.path.join(index_dir, "bible_vectors.pkl")
     
     payload = {
         "metadata": all_verses,

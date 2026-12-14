@@ -107,6 +107,15 @@ Exact same process, follow all steps as above, with the following differences:
 - **Use the proper converter script**: `scripts/converters/convert_bj_epub.py`
 - **The output directory is** `./epubs/output/BJ/1.0/` and the final destination is `~/text-fabric-data/BJ/1.0/`.
 
+### Search indexes for the TOB and the BJ (optional)
+
+Two indexes hold the full text of both Bibles, so they are not in this repository either. Build them once the TOB and the BJ are installed. Both scripts write to `~/text-fabric-data/indexes/`:
+
+| File | Used by | Build with |
+|---|---|---|
+| `french_index.json` | `biblecli find "Dieu" -b tob` (or `-b bj`) | `python3 scripts/build/build_french_index.py` |
+| `bible_vectors.pkl.gz` | `POST /search` in `src/api/semantic_search.py` | `python3 scripts/maintenance/semantic_indexer.py` (encodes about 64,000 verses, takes a while) |
+
 ## 3. New Arabic Version (NAV), 'Ketab El Hayat' (كتاب الحياة)
 
 The Arabic Bible®, under NAV Copyright (1988 Biblica), called the New Arabic Version™ (NAV), is commonly known as Ketab El Hayat (كتاب الحياة). It is available for personal use. The copyright holder, Biblica, has made the text [widely available for personal study, reading, and devotion](https://thebible.org/gt/notices/nav.html)

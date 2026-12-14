@@ -11,24 +11,12 @@
 
 ---
 
-## 0. En cours : à terminer d'abord
+## 0. En attente d'une décision
 
-### 0.1 Commiter et pousser le déplacement des notes TOB hors du dépôt
-- **État au 13/12/2026 :** les notes TOB ont été copiées à l'identique dans `~/text-fabric-data/TOB/notes/` (`references_{nt,ot}_tob.json` et `by_book/*_notes.min.json`), puis retirées du dépôt avec `git rm`. Ces changements **ne sont pas commités** : vérifier avec `git status`. Les modifications vont avec : `.gitignore`, les 3 scripts de `scripts/tob_fixies/`, `ADD_SOURCES.md` (section TOB, étape 6), `README.md` et `docs/roadmap/INTERTEXTUALITE.md`.
-- **Vérifié :** `-c -s tob` donne une sortie identique avec `PYTHONHASHSEED=0`. `intertext Mc` donne les mêmes lignes dans un autre ordre (ordre de chargement des fichiers). Les tests passent.
-- **À faire :** demander à l'utilisateur, puis commiter (message `chore: Move TOB notes out of the public repository`) et pousser.
-- **Fini quand :** `git ls-files data | grep -i tob` ne renvoie rien sur `origin/main`.
-
-### 0.2 Retirer les données sous droits de l'historique git — **décision de l'utilisateur requise**
-- Même retirés de `main`, ces fichiers restent dans l'historique public : `data/references_*_tob.json`, `data/cross_refs_by_book/tob/` et, si 0.3 est fait, `data/french_index.json` et `data/bible_vectors.pkl.gz`.
+### 0.1 Retirer les données sous droits de l'historique git — **décision de l'utilisateur requise**
+- Même retirés de `main`, ces fichiers restent dans l'historique public : `data/references_*_tob.json`, `data/cross_refs_by_book/tob/`, `data/french_index.json` et `data/bible_vectors.pkl.gz` (texte intégral BJ/TOB, sortis du dépôt le 14/12/2026 vers `~/text-fabric-data/indexes/`).
 - Il faudrait `git filter-repo --path … --invert-paths`, puis un push forcé. C'est **irréversible** et cela casse les clones et forks existants. Les copies déjà indexées ou clonées par des tiers ne disparaissent pas pour autant.
 - Ne rien faire sans un accord explicite de l'utilisateur pour cette opération précise.
-
-### 0.3 Sortir du dépôt le texte intégral TOB/BJ
-- `data/french_index.json` (21 Mo) contient le texte intégral de la BJ (34 671 versets) et de la TOB (31 094). `data/bible_vectors.pkl.gz` embarque le texte des versets TOB (champ `metadata[].text`), à côté des embeddings. Les deux fichiers sont suivis par git. C'est plus sensible que les notes.
-- Fichiers concernés : `scripts/build/build_french_index.py` (sortie), `src/application/workers/french_worker.py:98` (lecture de `data/french_index.json`), `scripts/maintenance/semantic_indexer.py` et `src/application/semantic_search.py` / `src/api/semantic_search.py` (vecteurs).
-- **À faire :** déplacer vers `~/text-fabric-data/<SOURCE>/` (ou `~/text-fabric-data/indexes/`), adapter les chemins avec un repli clair si le fichier manque, l'ajouter au `.gitignore`, documenter la régénération dans `ADD_SOURCES.md`.
-- **Fini quand :** `biblecli find "Dieu" -b tob` et la recherche sémantique fonctionnent à partir du nouvel emplacement, les tests passent, et ces fichiers ne sont plus suivis.
 
 ---
 
@@ -55,7 +43,7 @@
 
 ### 3.2 Recherche plein texte en anglais
 - `biblecli find` ne cherche qu'en grec ou en français (`french_worker.py`, `choices=["bj", "tob"]`). L'index sémantique (`scripts/maintenance/semantic_indexer.py`) ne couvre que TOB et BJ.
-- **À faire :** ajouter un index anglais NRSV, stocké hors du dépôt (voir 0.3).
+- **À faire :** ajouter un index anglais NRSV, stocké hors du dépôt dans `~/text-fabric-data/indexes/`, comme `french_index.json`.
 
 ### 3.3 `-t en` pour l'Ancien Testament
 - `-t en` désigne la Berean Interlinear Bible (N1904_EN), qui ne couvre que le NT : pour l'AT, rien ne s'affiche. On pourrait basculer sur la NRSV pour l'AT quand elle est installée (`search.py`, construction de `candidates`).
@@ -70,7 +58,7 @@
 - La TOB ne renvoie aucun verset du Siracide, et sans doute pas d'autres deutérocanoniques non plus. Le problème est antérieur à la NRSV. À regarder dans `TextFabricAdapter._get_tob_verse` (correspondance des noms de livres TOB).
 
 ### 4.3 Code mort dans `src/application/services.py`
-- Seul `AdapterFactory` est encore importé (`src/cli.py`, `src/application/indexer.py`). Le reste duplique `use_cases/search.py` et `find.py`. À supprimer après vérification de chaque appelant.
+- Seul `AdapterFactory` est encore importé (`src/cli.py`, `scripts/maintenance/semantic_indexer.py`, `scripts/build/build_greek_index.py`). Le reste duplique `use_cases/search.py` et `find.py`. À supprimer après vérification de chaque appelant.
 
 ### 4.4 Qualité des notes Oxford (faible priorité)
 Le rapport de `convert_nrsv_epub.py` donne les chiffres. Défauts connus :

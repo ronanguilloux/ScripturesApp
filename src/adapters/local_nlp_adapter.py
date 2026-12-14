@@ -50,8 +50,9 @@ class LocalNLPAdapter(NLPProvider):
             raise RuntimeError(f"Error running NLP worker: {e}")
             
         if result.returncode != 0:
-            raise RuntimeError(f"NLP Worker failed: {result.stderr}")
-            
+            # Workers report errors as JSON on stdout (e.g. a missing index)
+            raise RuntimeError(f"NLP Worker failed: {result.stderr or result.stdout}")
+
         try:
             return json.loads(result.stdout)
         except json.JSONDecodeError:
