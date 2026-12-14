@@ -3,7 +3,7 @@
 Reads the unzipped EPUB in epubs/input/NRSV/OEBPS and writes:
   epubs/output/NRSV/1.0/*.tf                          Text-Fabric dataset (word slots)
   epubs/output/NRSV/notes/noab_notes.json             study + textual notes, full records
-  epubs/output/NRSV/notes/references_{ot,nt}_noab.json  same notes, src/references_db.py format
+  epubs/output/NRSV/notes/references_{ot,nt}_noab.json  their cross-references only, src/references_db.py format
 
 Every verse carries an anchor id "ChNN_Coogan_Bible_fn{chapter}_{verse}" and every
 cross-reference in the notes is a hyperlink to such an anchor, so nothing here guesses
@@ -369,11 +369,14 @@ def write_notes(notes):
                    'description': 'New Oxford Annotated Bible, 6th ed. (NRSVue): study and textual notes',
                    'notes': notes}, f, ensure_ascii=False)
 
+    # Cross-references only: the note text itself is read from noab_notes.json
+    # by `biblecli --study`, so repeating it here would show it twice with -c.
     buckets = {'ot': [], 'nt': []}
     for n in notes:
-        text = n['text'] if n['kind'] == 'study' else f"[{n['label']}] {n['text']}"
+        if not n['refs']:
+            continue
         buckets['nt' if n['book'] in NT_CODES else 'ot'].append({
-            'source': n['start'], 'notes': text,
+            'source': n['start'],
             'relations': [{'target': r, 'type': 'parallel', 'note': ''} for r in n['refs']]})
     for scope, entries in buckets.items():
         with open(os.path.join(NOTES_DIR, f'references_{scope}_noab.json'), 'w', encoding='utf-8') as f:

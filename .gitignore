@@ -9,3 +9,8 @@ epubs/input/**/*
 epubs/output/**/*
 !epubs/output/**/
 !epubs/output/**/.gitkeep
+
+# Notes from copyrighted Bibles live in ~/text-fabric-data/<SOURCE>/notes/, never here
+data/references_*_tob.json
+data/references_*_noab.json
+data/cross_refs_by_book/

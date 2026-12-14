@@ -90,6 +90,14 @@ Due to copyright, you must provide your own copy.
     *   The script generates files in: `./epubs/output/TOB/1.0/`
 5. **Install**:
     *   Manually copy, or move, the generated files to their final destination `~/text-fabric-data/TOB/1.0/`.
+6. **Notes (optional)**: the TOB notes feed `biblecli -c -s tob` and `biblecli intertext`. They are copyrighted, so they are not in this repository either. Keep them in `~/text-fabric-data/TOB/notes/`:
+    ```
+    ~/text-fabric-data/TOB/notes/
+    ├── by_book/                    per-book note dumps (GEN_notes.min.json, ...)
+    ├── references_nt_tob.json      read by biblecli
+    └── references_ot_tob.json      read by biblecli
+    ```
+    The per-book dumps (`*_notes.min.json`) are not produced by a script in this repository. From them, `python3 scripts/tob_fixies/build_tob_references.py` rebuilds the two `references_*_tob.json` files.
 
 ## 2. Bible de Jérusalem (BJ)
 
@@ -171,7 +179,8 @@ unzip -l your-file.epub | grep -E 'kobo.js|rights.xml|encryption.xml'
     ```sh
     biblecli "Ps 23" -t nrsv              # NRSV only
     biblecli "Gen 1:1" -t hb -t nrsv      # beside the Hebrew
-    biblecli "Gen 1:1" -c -s noab         # Oxford study notes and their cross-references
+    biblecli "Gen 1:3" -t nrsv --study    # Oxford study notes and textual notes
+    biblecli "Gen 1:1" -c -s noab         # cross-references found in those notes
     biblecli "Gen 1:1" -c -f -s noab      # same, with the text of each reference
     ```
     The books that TOB and BJ do not have are typed with these abbreviations (English / French): `Add Esth` or `Gk Esth` / `Est gr` (Greek Esther, Vulgate chapters 11–16 for the Additions), `Let Jer` / `Lt Jr`, `Pr Azar` / `Az`, `Sus` / `Suz`, `Bel`, `1 Esd` / `3 Esd`, `2 Esd` / `4 Esd`, `Pr Man` / `Pr Ma`, `3 Macc` / `3 M`, `4 Macc` / `4 M`, and `Ps 151:1` for Psalm 151.
@@ -197,18 +206,18 @@ The same run extracts:
 - **6,136 textual notes**, the NRSVue footnotes, e.g. *"[a] 1.1 Or In the beginning God created"*;
 - **33,663 cross-references** found in them.
 
-**Where they are kept.** These notes are copyrighted and this repository is public, so they never go into `data/`. The script writes them to `epubs/output/NRSV/notes/` (ignored by git), and you install them in `~/text-fabric-data/NRSV/notes/`, next to the text. `src/references_db.py` reads every `~/text-fabric-data/*/notes/references_*.json` in addition to `data/references_*.json`. Any other source can put its notes there too.
+**Where they are kept.** These notes are copyrighted and this repository is public, so they never go into `data/`. The script writes them to `epubs/output/NRSV/notes/` (ignored by git), and you install them in `~/text-fabric-data/NRSV/notes/`, next to the text. `src/references_db.py` reads every `~/text-fabric-data/*/notes/references_*.json` in addition to `data/references_*.json`. The TOB notes live there too (see [section 1](#1-traduction-œcumenique-de-la-bible-tob)), and so can any other copyrighted source.
 
 **Two files, two uses:**
-- `references_ot_noab.json` / `references_nt_noab.json` use the same format as the TOB notes. `biblecli -c` shows them today, and `-s noab` filters them. Without `-s`, they are mixed with the other sources (TOB, OpenBible, personal collections).
-- `noab_notes.json` keeps everything, for a future "study note" object:
+- `references_ot_noab.json` / `references_nt_noab.json` hold only the cross-references found in the notes, in the same format as the TOB notes, without the note text. `biblecli -c` shows them, and `-s noab` filters them. Without `-s`, they are mixed with the other sources (TOB, OpenBible, personal collections).
+- `noab_notes.json` keeps everything. `biblecli --study`, the API (`study=true`) and the macOS app read it through `src/adapters/noab_notes_adapter.py`:
     ```json
     {"id": "GEN.sn.0004", "kind": "study", "book": "GEN",
      "start": "GEN.1.1", "end": "GEN.1.1", "title": null, "label": null,
      "text": "1.1: As indicated in the NRSVue translation and text note *1, scholars differ…",
      "refs": ["GEN.2.4-6", "2MA.7.28"]}
     ```
-    `kind` is `study` or `textual` (with `label`, the footnote letter). Nested notes (1.1–11.26 ⊃ 1.1–6.4 ⊃ 1.1–2.3 ⊃ 1.1) can be rebuilt from `start` and `end`. A range within a chapter is written `GEN.5.1-28`, and a range across chapters `GEN.1.1-GEN.2.3`.
+    `kind` is `study` or `textual` (with `label`, the footnote letter). A note applies to every verse from `start` to `end`, and nesting (1.1–11.26 ⊃ 1.1–6.4 ⊃ 1.1–2.3 ⊃ 1.1) follows from the same two fields: `--study` prints the widest note first. A range within a chapter is written `GEN.5.1-28`, and a range across chapters `GEN.1.1-GEN.2.3`.
 
 **How notes are tied to verses.** Each study note opens with a bold lemma (`1.1–2.3:`), and every reference in it is a hyperlink to a verse anchor. Nothing is guessed from abbreviations. The **link targets, however, are unreliable**: the publisher's link generator tracks a "current chapter" and often gets it wrong. "v. 4" points to chapter 4 verse 1, sometimes in another book; sub-lemma "24:" in Proverbs 6 points to 24:1; a run of 1 Samuel 11 notes points into chapter 10. The **link text** is always right, so the script reads it as a reader would:
 - a "C.V" sets the chapter;

@@ -59,6 +59,18 @@ class VerseCrossReferences:
     relations: List[CrossReferenceRelation] = field(default_factory=list)
 
 @dataclass(frozen=True)
+class StudyNote:
+    """A study or textual note covering the verses start..end (refs like 'GEN.1.1')."""
+    id: str
+    kind: str  # "study" | "textual"
+    book_code: str
+    start: str
+    end: str
+    text: str
+    label: Optional[str] = None
+    title: Optional[str] = None
+
+@dataclass(frozen=True)
 class VerseItem:
     ref: str
     primary: Verse
@@ -66,6 +78,9 @@ class VerseItem:
     # Cross-references belonging to THIS verse, capped for margin display.
     # VerseResponse.cross_references keeps the uncapped aggregate for the whole passage.
     cross_references: Optional[VerseCrossReferences] = None
+    # Notes first reached at this verse: a note spanning several displayed verses
+    # is attached only to the first of them.
+    study_notes: List[StudyNote] = field(default_factory=list)
 
 @dataclass(frozen=True)
 class VerseResponse:

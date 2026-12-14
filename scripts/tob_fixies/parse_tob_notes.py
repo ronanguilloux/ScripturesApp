@@ -1,3 +1,4 @@
+import os
 import re
 import json
 
@@ -218,7 +219,7 @@ def parse_tob_file(filepath):
     return entries
 
 def main():
-    input_file = "data/tob.txt"
+    input_file = os.path.expanduser("~/text-fabric-data/TOB/notes/tob.txt")
     entries = parse_tob_file(input_file)
     
     output_data = {
@@ -227,7 +228,7 @@ def main():
         "cross_references": entries
     }
     
-    output_file = "data/references_nt_tob.json"
+    output_file = os.path.expanduser("~/text-fabric-data/TOB/notes/references_nt_tob.json")
     with open(output_file, 'w') as f:
         json.dump(output_data, f, indent=4, ensure_ascii=False)
         

@@ -45,7 +45,7 @@ Contextualisation : Ouverture automatique du texte A (source) dans son contexte 
 Synthèse Herméneutique : Champ de note final pour rédiger la plus-value sémantique produite par la transformation du modèle.
 
 ## 5. Usage et Services CLI (biblecli)
-Les services sont basés sur les fichiers JSON des notes de renvoi (ex: `MRK_notes.min.json` dans `data/cross_refs_by_book/tob/`).
+Les services sont basés sur les fichiers JSON des notes de renvoi (ex: `MRK_notes.min.json` dans `~/text-fabric-data/TOB/notes/by_book/`, hors du dépôt pour raison de droits ; voir [ADD_SOURCES.md](../usage/ADD_SOURCES.md#1-traduction-œcumenique-de-la-bible-tob)).
 Commande principale : `biblecli find` (sauf `intertext`, commande à part). Usage détaillé : [CLI.md](../usage/CLI.md).
 
 | Service / Argument      | Description technique | Statut |

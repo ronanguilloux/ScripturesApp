@@ -182,7 +182,7 @@ Quand vous venez vous présenter devant moi, qui vous demande de fouler mes parv
 En effet, les Pharisiens, comme tous les Juifs, ne mangent pas sans s'être lavé soigneusement les mains, ...
 ```
 
-Filter cross-references by source with `-s` (`tob`, `openbible`, `noab` for the New Oxford Annotated Bible study notes, or the name of a personal collection). By default, references from all available sources are aggregated.
+Filter cross-references by source with `-s` (`tob`, `openbible`, `noab` for the references found in the New Oxford Annotated Bible notes, or the name of a personal collection). By default, references from all available sources are aggregated.
 ```sh
 biblecli "Mk 1:1" -f -s tob
 ```
@@ -205,6 +205,23 @@ Ceux qui étaient dans la barque se prosternèrent devant lui et lui dirent: «V
 Et des cieux vint une voix: «Tu es mon Fils bien-aimé, il m'a plu de te choisir.»
 ...
 ```
+
+### Study Notes (New Oxford Annotated Bible)
+
+With the NRSV installed (see [ADD_SOURCES.md, section 4](ADD_SOURCES.md#4-the-new-oxford-annotated-bible-nrsv-updated-edition-nrsv)), `--study` (`-n`) prints the Oxford study notes under each verse, widest first, then the lettered textual notes. A note covering several verses (1.1–2.3) is printed once, under the first verse of the passage it covers. Without the NRSV notes installed, the option prints nothing.
+
+```text
+biblecli "Gen 1:3" -t nrsv --study
+
+Genesis 1:3
+Then God said, “Let there be light,” and there was light.
+  ▸ 1.1–11.26: The primeval history: from creation to the birth of Abraham. …
+  ▸ 1.1–6.4: Creation and violence before the Flood.
+  ▸ 1.1–2.3: Creation culminating in Sabbath. …
+  ▸ 3: The first of eight acts of creation through decree. …
+```
+
+The API takes the same option as `study=true` and returns the notes in `verses[].study_notes`. The macOS app shows them with the notes button in its toolbar.
 
 ### Adding Personal References
 

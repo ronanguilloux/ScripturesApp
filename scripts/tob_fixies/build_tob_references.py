@@ -1,6 +1,6 @@
 """Convert the per-book TOB note dumps into the runtime cross-reference format.
 
-`data/cross_refs_by_book/tob/*_notes.min.json` holds 20k+ verse notes covering the
+`~/text-fabric-data/TOB/notes/by_book/*_notes.min.json` holds 20k+ verse notes covering the
 whole TOB (deuterocanonicals included) but nothing read it: only Mark had ever been
 converted, by hand, from a raw text dump.
 
@@ -8,9 +8,10 @@ This walks all 73 books and reuses `parse_relations_from_content` from
 `parse_tob_notes.py` -- the part that actually understands TOB reference notation
 (book carried over between refs, reset on em-dash, '+' note markers).
 
-Output mirrors what `src/references_db.py` globs:
-    data/references_nt_tob.json
-    data/references_ot_tob.json
+Output mirrors what `src/references_db.py` globs (USER_NOTES_GLOB). The TOB is
+copyrighted, so its notes stay outside this public repository:
+    ~/text-fabric-data/TOB/notes/references_nt_tob.json
+    ~/text-fabric-data/TOB/notes/references_ot_tob.json
 """
 import glob
 import json
@@ -24,7 +25,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from parse_tob_notes import parse_relations_from_content  # noqa: E402
 from src.book_normalizer import BookNormalizer  # noqa: E402
 
-SRC_DIR = "data/cross_refs_by_book/tob"
+NOTES_DIR = os.path.expanduser("~/text-fabric-data/TOB/notes")
+SRC_DIR = os.path.join(NOTES_DIR, "by_book")
 
 # The dump's filenames use French abbreviations for 11 books; every other filename
 # is already the canonical code from data/bible_books.json. Verified bijection.
@@ -80,7 +82,7 @@ def build():
                 })
 
     for scope, entries in buckets.items():
-        out = f"data/references_{scope}_tob.json"
+        out = os.path.join(NOTES_DIR, f"references_{scope}_tob.json")
         with open(out, "w", encoding="utf-8") as fh:
             json.dump({
                 "version": "1.0",

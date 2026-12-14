@@ -57,7 +57,7 @@ Then Cmd+Space → "Scriptures". The 🐟 icon appears in the menu bar.
 ### Bible data
 
 - **Greek NT, Septuagint, Hebrew Bible** ([N1904](https://github.com/CenterBLC/N1904), [LXX](https://github.com/CenterBLC/LXX), [BHSA](https://github.com/ETCBC/bhsa)): downloaded automatically by Text-Fabric to `~/text-fabric-data/` on first use.
-- **TOB, Bible de Jérusalem, Arabic NAV, NRSV Updated Edition**: copyrighted, so not distributed. From a personal DRM-free EPUB (TOB, BJ, *The New Oxford Annotated Bible* for the NRSV and its study notes) or the Zefania XML file (NAV) you can build your own dataset — see [docs/usage/ADD_SOURCES.md](docs/usage/ADD_SOURCES.md).
+- **TOB, Bible de Jérusalem, Arabic NAV, NRSV Updated Edition**: copyrighted, so not distributed. From a personal DRM-free EPUB (TOB, BJ, *The New Oxford Annotated Bible* for the NRSV and its study notes) or the Zefania XML file (NAV) you can build your own dataset — see [docs/usage/ADD_SOURCES.md](docs/usage/ADD_SOURCES.md). Their notes (TOB, Oxford) are kept outside the repository too, in `~/text-fabric-data/<SOURCE>/notes/`.
 
 ## Command line
 

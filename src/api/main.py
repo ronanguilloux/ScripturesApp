@@ -35,7 +35,8 @@ def get_search_use_case():
     return SearchBibleUseCase(
         bible_adapter,
         DependencyContainer.get_ref_db(),
-        bible_adapter.normalizer
+        bible_adapter.normalizer,
+        study_notes=DependencyContainer.get_study_notes()
     )
 
 def get_find_use_case():
@@ -60,6 +61,7 @@ def search_verses(
     crossref_full: bool = Query(False, description="Display cross-references with text"),
     crossref_source: Optional[str] = Query(None, description="Filter cross-references by source"),
     crossref_max: int = Query(3, ge=1, le=50, description="Max cross-references kept per verse for margin display"),
+    study: bool = Query(False, description="Attach New Oxford Annotated Bible study notes to each verse"),
     use_case: SearchBibleUseCase = Depends(get_search_use_case)
 ):
     return use_case.execute(
@@ -70,7 +72,8 @@ def search_verses(
         show_crossrefs=crossref,
         crossref_full=crossref_full,
         crossref_source=crossref_source,
-        crossref_max=crossref_max
+        crossref_max=crossref_max,
+        show_study=study
     )
 
 @app.get("/api/v1/find", response_model=FindResponseDTO)

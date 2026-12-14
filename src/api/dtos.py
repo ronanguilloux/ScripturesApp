@@ -34,11 +34,23 @@ class VerseCrossReferencesDTO(BaseModel):
     notes: List[str] = Field(default_factory=list)
     relations: List[CrossReferenceRelationDTO] = Field(default_factory=list)
 
+class StudyNoteDTO(BaseModel):
+    id: str
+    kind: str
+    book_code: str
+    start: str
+    end: str
+    text: str
+    label: Optional[str] = None
+    title: Optional[str] = None
+    model_config = ConfigDict(frozen=True)
+
 class VerseItemDTO(BaseModel):
     ref: str
     primary: VerseDTO
     parallels: List[VerseDTO] = Field(default_factory=list)
     cross_references: Optional[VerseCrossReferencesDTO] = None
+    study_notes: List[StudyNoteDTO] = Field(default_factory=list)
     model_config = ConfigDict(frozen=True)
 
 class VerseResponseDTO(BaseModel):

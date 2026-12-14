@@ -1,8 +1,9 @@
+import os
 import json
 import re
 
 def main():
-    with open("data/references_nt_tob.json", "r") as f:
+    with open(os.path.expanduser("~/text-fabric-data/TOB/notes/references_nt_tob.json"), "r") as f:
         data = json.load(f)
         
     entries = data.get("cross_references", [])

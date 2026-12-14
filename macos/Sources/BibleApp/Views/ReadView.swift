@@ -21,6 +21,7 @@ struct ReadView: View {
     @State private var showCrossRefs = false
     @State private var showFullCrossRefs = false
     @State private var crossRefSource: String = "tob"
+    @State private var showStudyNotes = false
     @State private var displayMode: DisplayMode = .classic
     @State private var showSettings = false // For Settings Sheet
 
@@ -90,7 +91,15 @@ struct ReadView: View {
                 
                 HStack {
                     Spacer()
-                    
+
+                    Toggle(isOn: $showStudyNotes) {
+                        Image(systemName: "note.text")
+                    }
+                    .toggleStyle(.button)
+                    .controlSize(.mini)
+                    .help("Notes d'étude Oxford (--study)")
+                    .onChange(of: showStudyNotes) { _ in performSearch() }
+
                     // Cross Refs
                     Toggle(isOn: $showCrossRefs) {
                         Image(systemName: "link")
@@ -225,6 +234,14 @@ struct ReadView: View {
                                     ForEach(item.parallels, id: \.version) { p in
                                         Text(p.text)
                                             .font(.body)
+                                            .foregroundColor(.secondary)
+                                            .textSelection(.enabled)
+                                    }
+
+                                    // Oxford study notes, widest first
+                                    ForEach(item.studyNotes ?? []) { note in
+                                        Text((note.label.map { "[\($0)] " } ?? "") + note.text)
+                                            .font(.caption)
                                             .foregroundColor(.secondary)
                                             .textSelection(.enabled)
                                     }
@@ -529,6 +546,9 @@ struct ReadView: View {
         }
         if showCrossRefs && crossRefSource != "all" {
             queryItems.append(URLQueryItem(name: "crossref_source", value: crossRefSource))
+        }
+        if showStudyNotes {
+            queryItems.append(URLQueryItem(name: "study", value: "true"))
         }
         
         urlComp.queryItems = queryItems

@@ -2,14 +2,17 @@ import dataclasses
 from typing import List, Optional
 from src.domain.models import VerseResponse, VerseItem, VerseCrossReferences, CrossReferenceRelation, CrossReferenceType
 from src.ports.bible_provider import BibleProvider
+from src.ports.study_notes_provider import StudyNotesProvider
 from src.references_db import ReferenceDatabase
 from src.book_normalizer import BookNormalizer
 
 class SearchBibleUseCase:
-    def __init__(self, bible_provider: BibleProvider, ref_db: ReferenceDatabase, normalizer: BookNormalizer):
+    def __init__(self, bible_provider: BibleProvider, ref_db: ReferenceDatabase, normalizer: BookNormalizer,
+                 study_notes: Optional[StudyNotesProvider] = None):
         self.bible_provider = bible_provider
         self.ref_db = ref_db
         self.normalizer = normalizer
+        self.study_notes = study_notes
 
     def _book_label(self, book_code: str) -> str:
         """The French abbreviation _localize_ref puts at the head of a reference."""
@@ -199,7 +202,8 @@ class SearchBibleUseCase:
         show_crossrefs: bool = False,
         crossref_full: bool = False,
         crossref_source: Optional[str] = None,
-        crossref_max: int = 3
+        crossref_max: int = 3,
+        show_study: bool = False
     ) -> VerseResponse:
 
         target_verses, book_code, chapter, verse = self._expand(reference)
@@ -482,13 +486,23 @@ class SearchBibleUseCase:
                      
                      c_refs_model.relations = new_relations
 
-        if per_verse_refs:
+        if per_verse_refs or (show_study and self.study_notes):
+            seen_notes = set()
+            def notes_for(p):
+                if not (show_study and self.study_notes):
+                    return []
+                # A note spanning several displayed verses goes on the first one only.
+                fresh = [n for n in self.study_notes.get_notes(p.book_code, p.chapter, p.verse)
+                         if n.id not in seen_notes]
+                seen_notes.update(n.id for n in fresh)
+                return fresh
             verses_data = [
                 dataclasses.replace(
                     item,
                     cross_references=per_verse_refs.get(
                         f"{item.primary.book_code}.{item.primary.chapter}.{item.primary.verse}"
-                    )
+                    ),
+                    study_notes=notes_for(item.primary)
                 )
                 for item in verses_data
             ]

@@ -28,6 +28,7 @@ def main(
     show_crossrefs: Annotated[bool, typer.Option("--crossref", "-c", help="Show cross references")] = False,
     crossref_full: Annotated[bool, typer.Option("--crossref-full", "-f", help="Display cross-references with text")] = False,
     crossref_source: Annotated[Optional[str], typer.Option("--crossref-source", "-s", help="Filter cross-references by source (default: aggregate all)")] = None,
+    study: Annotated[bool, typer.Option("--study", "-n", help="Show the New Oxford Annotated Bible study notes (NRSV installed)")] = False,
     compact: Annotated[bool, typer.Option("--compact", "-k", help="Compact display (vX. Text)")] = False,
     very_compact: Annotated[bool, typer.Option("--very-compact", "-K", help="Very compact display (Text only)")] = False,
     extra_args: Annotated[Optional[List[str]], typer.Argument(help="Extra translation arguments for compatibility")] = None,
@@ -48,7 +49,8 @@ def main(
         - English Berean Interlinear Bible
 
         It features smart lazy-loading of datasets, verse-level cross-references,
-        and a personal notebook for saving connections between texts.
+        Oxford study notes (--study), and a personal notebook for saving
+        connections between texts.
 
     COMMANDS
         list books
@@ -119,7 +121,8 @@ def main(
         raise typer.Exit(code=0)
 
     bible_adapter = DependencyContainer.get_bible_adapter()
-    use_case = SearchBibleUseCase(bible_adapter, DependencyContainer.get_ref_db(), bible_adapter.normalizer)
+    use_case = SearchBibleUseCase(bible_adapter, DependencyContainer.get_ref_db(), bible_adapter.normalizer,
+                                  study_notes=DependencyContainer.get_study_notes())
     presenter = VersePresenter()
     
     # Pre-process Extra Args
@@ -142,7 +145,8 @@ def main(
             french_version=french_version,
             show_crossrefs=show_crossrefs,
             crossref_full=crossref_full,
-            crossref_source=crossref_source
+            crossref_source=crossref_source,
+            show_study=study
         )
     except Exception as e:
         presenter.present_error(str(e))
@@ -193,6 +197,7 @@ def main(
                  header_name = en_name.replace("_", " ")
 
         presenter.present_verse(main_v, pars, compact_mode=compact_mode, book_name_override=header_name)
+        presenter.present_study_notes(item.study_notes)
 
     
     # 6. Cross Refs

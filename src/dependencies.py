@@ -2,6 +2,7 @@ import os
 import contextlib
 from src.adapters.text_fabric_adapter import TextFabricAdapter
 from src.adapters.local_nlp_adapter import LocalNLPAdapter
+from src.adapters.noab_notes_adapter import NoabNotesAdapter
 from src.references_db import ReferenceDatabase, USER_NOTES_GLOB
 from tf.app import use
 
@@ -9,6 +10,7 @@ class DependencyContainer:
     _bible_adapter = None
     _nlp_adapter = None
     _ref_db = None
+    _study_notes = None
     
     @classmethod
     def get_bible_adapter(cls) -> TextFabricAdapter:
@@ -53,3 +55,9 @@ class DependencyContainer:
         adapter = cls.get_bible_adapter()
         cls._ref_db = ReferenceDatabase(adapter.data_dir, adapter.normalizer, extra_glob=USER_NOTES_GLOB)
         return cls._ref_db
+
+    @classmethod
+    def get_study_notes(cls) -> NoabNotesAdapter:
+        if cls._study_notes is None:
+            cls._study_notes = NoabNotesAdapter()
+        return cls._study_notes

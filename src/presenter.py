@@ -37,6 +37,11 @@ class VersePresenter:
                     # Just distinct lines.
                     typer.secho(f"{v.text}", fg=text_color)
 
+    def present_study_notes(self, notes):
+        for n in notes:
+            prefix = f"[{n.label}] " if n.label else "▸ "
+            typer.secho(f"  {prefix}{n.text}", dim=True)
+
     def present_cross_references(self, refs: VerseCrossReferences, ref_texts: dict = None, formatter=None):
         if not refs or (not refs.relations and not refs.notes):
             return

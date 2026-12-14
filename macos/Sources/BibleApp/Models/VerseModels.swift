@@ -22,11 +22,23 @@ struct VerseItem: Codable, Identifiable {
     /// Cross-references belonging to THIS verse, already capped for margin display.
     /// VerseResponse.crossReferences keeps the uncapped aggregate for the passage.
     let crossReferences: VerseCrossReferences?
+    /// Oxford study notes first reached at this verse (API `study=true`).
+    /// Optional so a server that predates the field still decodes.
+    let studyNotes: [StudyNote]?
 
     enum CodingKeys: String, CodingKey {
         case ref, primary, parallels
         case crossReferences = "cross_references"
+        case studyNotes = "study_notes"
     }
+}
+
+// MARK: - StudyNote
+struct StudyNote: Codable, Identifiable {
+    let id: String
+    let kind: String   // "study" | "textual"
+    let label: String?
+    let text: String
 }
 
 // MARK: - VerseContent
