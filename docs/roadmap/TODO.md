@@ -4,19 +4,19 @@
 
 ## Règles à respecter dans toutes les tâches
 
-- **Droits d'auteur.** Ce dépôt est **public**. Aucun texte ni aucune note d'une Bible sous droits (TOB, BJ, NAV, NRSV/Oxford) ne doit y entrer. Les jeux Text-Fabric vont dans `~/text-fabric-data/<SOURCE>/1.0/`, les notes dans `~/text-fabric-data/<SOURCE>/notes/`. `src/references_db.py` lit `~/text-fabric-data/*/notes/references_*.json` (`USER_NOTES_GLOB`). `.gitignore` bloque `data/references_*_tob.json`, `data/references_*_noab.json` et `data/cross_refs_by_book/`.
+- **Droits d'auteur.** Ce dépôt est **public**. Aucun texte ni aucune note d'une Bible sous droits (TOB, BJ, NAV, NRSV/Oxford) ne doit y entrer. Les jeux Text-Fabric vont dans `~/text-fabric-data/<SOURCE>/1.0/`, les notes dans `~/text-fabric-data/<SOURCE>/notes/`. `src/references_db.py` lit `~/text-fabric-data/*/notes/references_*.json` (`USER_NOTES_GLOB`). Les index de recherche BJ/TOB vont dans `~/text-fabric-data/indexes/`. `.gitignore` bloque `data/references_*_tob.json`, `data/references_*_noab.json`, `data/cross_refs_by_book/`, `data/french_index.json` et `data/bible_vectors.pkl*`.
 - **Tests.** `.venv/bin/python -m pytest -q` (environ 3 minutes, 115 tests au 13/12/2026). Les tests n'ont pas accès à `~/text-fabric-data/*/notes/` (`extra_glob` non passé) : il faut le préserver.
 - **Commits.** Pas de commit direct sur `main` sans demande explicite de l'utilisateur. Ne jamais pousser ni réécrire l'historique sans son accord.
 - **Contexte NRSV.** Voir [ADD_SOURCES.md, section 4](../usage/ADD_SOURCES.md#4-the-new-oxford-annotated-bible-nrsv-updated-edition-nrsv) et `scripts/converters/convert_nrsv_epub.py` : NRSV = NRSV Updated Edition, tirée de *The New Oxford Annotated Bible*, 6e éd., avec ses notes d'étude, source de renvois `noab`.
 
 ---
 
-## 0. En attente d'une décision
+## 0. À faire par l'utilisateur
 
-### 0.1 Retirer les données sous droits de l'historique git — **décision de l'utilisateur requise**
-- Même retirés de `main`, ces fichiers restent dans l'historique public : `data/references_*_tob.json`, `data/cross_refs_by_book/tob/`, `data/french_index.json` et `data/bible_vectors.pkl.gz` (texte intégral BJ/TOB, sortis du dépôt le 14/12/2026 vers `~/text-fabric-data/indexes/`).
-- Il faudrait `git filter-repo --path … --invert-paths`, puis un push forcé. C'est **irréversible** et cela casse les clones et forks existants. Les copies déjà indexées ou clonées par des tiers ne disparaissent pas pour autant.
-- Ne rien faire sans un accord explicite de l'utilisateur pour cette opération précise.
+### 0.1 Demander au support GitHub de purger les anciens commits
+- Le 14/12/2026, l'historique a été réécrit (`git filter-repo --invert-paths`, puis push forcé) pour retirer `tob_tf/`, `data/tob.txt`, `tob_errors_list.txt`, `data/references_{nt,ot}_tob.json`, `data/cross_refs_by_book/tob/`, `data/french_index.json` et `data/bible_vectors.pkl.gz`. Une sauvegarde locale de l'ancien historique est dans `~/ScripturesApp-backup-2026-12-14.git` : elle contient ces fichiers, ne jamais la pousser.
+- GitHub garde `refs/pull/3/head` (PR #3, fusionnée), qui pointe vers les anciens commits, ainsi que leurs vues en cache. Seul le support peut les supprimer : formulaire « Removing sensitive data » (docs.github.com, *Removing sensitive data from a repository*), en citant le dépôt `ronanguilloux/ScripturesApp` et la PR #3.
+- **Fini quand :** `git ls-remote origin` n'affiche plus `refs/pull/3/head`.
 
 ---
 
