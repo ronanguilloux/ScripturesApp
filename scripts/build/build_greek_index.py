@@ -13,7 +13,7 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(os.path.dirname(current_dir))  # scripts/build -> repo root
 sys.path.append(project_root)
 
-from src.application.services import AdapterFactory
+from src.dependencies import DependencyContainer
 from src.book_normalizer import BookNormalizer
 
 def normalize_text(text: str) -> str:
@@ -146,7 +146,7 @@ def build_index(adapter, books: Set[str], corpus_name: str, output_path: str):
 
 def main():
     print("Initializing Adapter...")
-    adapter = AdapterFactory.get()
+    adapter = DependencyContainer.get_bible_adapter()
     
     data_dir = os.path.join(project_root, "data")
     if not os.path.exists(data_dir):

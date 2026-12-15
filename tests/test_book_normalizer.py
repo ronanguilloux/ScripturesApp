@@ -118,3 +118,45 @@ def test_apocrypha_references(normalizer):
     for ref, expected in cases.items():
         res = normalizer.normalize_reference(ref)
         assert res is not None and res[3] == expected, (ref, res)
+
+
+def test_tob_2010_names(normalizer):
+    # TOB 2010 spellings and sigles (Es, Nahoum, Qohélet, Tobit, Siracide, Pr Man),
+    # alongside the older names still in use
+    cases = {
+        "Es 53:4": "ISA.53.4", "Is 53:4": "ISA.53.4", "Nahoum 1:1": "NAH.1.1",
+        "Habaquq 2:4": "HAB.2.4", "Qohélet 1:2": "ECC.1.2",
+        "Tobit 1:1": "TOB.1.1", "Tobie 1:1": "TOB.1.1",
+        "Siracide 1:1": "SIR.1.1", "Ecclésiastique 1:1": "SIR.1.1", "Si 1:1": "SIR.1.1",
+        "Pr Man 1:1": "MAN.1.1", "Ne 2:1": "NEH.2.1", "Né 2:1": "NEH.2.1",
+    }
+    for ref, expected in cases.items():
+        res = normalizer.normalize_reference(ref)
+        assert res is not None and res[3] == expected, (ref, res)
+
+
+def test_every_name_of_the_reference_table_resolves(normalizer):
+    """docs/reference/book_names_editions.json lists, for each book, its BJ, TOB and
+    NRSVue names and its BJ/TOB/OSIS/USFM codes. Each must lead to that book."""
+    import json
+    import re
+    path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'reference', 'book_names_editions.json')
+    with open(path, encoding='utf-8') as f:
+        books = json.load(f)["books"]
+    # ponytail: our codes still differ from USFM for these three (TODO 4.4).
+    ours = {"EZK": "EZE", "JOL": "JOE", "NAM": "NAH"}
+    core = lambda s: re.sub(r"\s*\(.*\)", "", s).strip() if s else s
+    failures = []
+    for b in books:
+        usfm = b["codes"]["usfm"]
+        if usfm == "DAG":  # stored split, as S3Y / SUS / BEL
+            continue
+        code = ours.get(usfm, usfm)
+        forms = [b["codes"]["bj"], b["codes"]["tob"], b["codes"]["osis"], usfm,
+                 core(b["name_fr_bj"]), core(b["name_fr_tob"]), b["name_en_nrsvue"]]
+        for form in filter(None, forms):
+            ref = f"{form}:1" if form == "Ps 151" else f"{form} 1:1"
+            res = normalizer.normalize_reference(ref)
+            if not res or res[0] != code:
+                failures.append((ref, code, res))
+    assert not failures, failures

@@ -161,99 +161,20 @@ def main(
     for item in response.verses:
         main_v = item.primary
         pars = item.parallels
-        
-        # Calculate Header Override
-        # Legacy logic: If displaying French, use French book name in Header.
-        header_name = None
-        
-        # Check if French is being displayed
-        is_french_active = False
-        if translations:
-             if 'fr' in [t.lower() for t in translations]: is_french_active = True
-        else:
-             is_french_active = True
-             
-        if is_french_active:
-             # Try to localize main_v.book_code
-             code = main_v.book_code
-             
-             # N1904 name
-             n1904_name = bible_adapter.normalizer.code_to_n1904.get(code, code)
-             
-             # TOB name
-             tob_name = bible_adapter.normalizer.n1904_to_tob.get(n1904_name)
-             if tob_name:
-                 header_name = tob_name
-        
-        # English Header Logic
-        is_english_active = False
-        if translations and {'en', 'nrsv'} & {t.lower() for t in translations}: is_english_active = True
-        if item.primary.version in ("N1904_EN", "NRSV"): is_english_active = True
-        
-        if is_english_active and not is_french_active: 
-             code = main_v.book_code
-             en_name = bible_adapter.normalizer.code_to_n1904.get(code, code)
-             if en_name:
-                 header_name = en_name.replace("_", " ")
 
-        presenter.present_verse(main_v, pars, compact_mode=compact_mode, book_name_override=header_name)
+        presenter.present_verse(main_v, pars, compact_mode=compact_mode, book_name_override=main_v.book_name)
         presenter.present_study_notes(item.study_notes)
 
     
     # 6. Cross Refs
     if response.cross_references:
-        # Formatter Helper (Ported Logic)
-        def format_ref(target_str):
-             if not target_str: return ""
-             def parse_one(ref):
-                 parts = ref.split(".")
-                 if len(parts) >= 3:
-                     bk, ch, vs = parts[0], parts[1], parts[2]
-                     n1904 = bible_adapter.normalizer.code_to_n1904.get(bk, bk)
-                     tob_name = bible_adapter.normalizer.n1904_to_tob.get(n1904, bk)
-                     return tob_name, ch, vs
-                 return None, None, None
-
-             if "-" in target_str:
-                 parts_range = target_str.split("-")
-                 if len(parts_range) == 2:
-                     start_parsed = parse_one(parts_range[0])
-                     end_parsed = parse_one(parts_range[1])
-                     
-                     if start_parsed[0] and end_parsed[0]:
-                         sb, sc, sv = start_parsed
-                         eb, ec, ev = end_parsed
-                         if sb == eb:
-                             if sc == ec: return f"{sb} {sc}:{sv}-{ev}"
-                             else: return f"{sb} {sc}:{sv}-{ec}:{ev}"
-                         else: return f"{sb} {sc}:{sv}-{eb} {ec}:{ev}"
-              
-             abbr, ch, vs = parse_one(target_str)
-             if abbr:
-                  return f"{abbr} {ch}:{vs}"
-             return target_str
-
-        # Note: formatting and ref_texts logic is currently not fully populated in BibleService for cross refs
-        # The service returns VerseCrossReferences model.
-        # But 'ref_texts' dict required for full text display is NOT in the response yet?
-        # WAIT. services.py: "// Full text fetch if requested ... pass"
-        # I did not implement populating 'ref_texts' in the service!
-        
-        # CRITICAL: Re-implement full text fetch for cross refs in CLI or Service?
-        # Ideally Service. But I skipped it.
-        # For now, to match legacy behavior, I should probably re-implement it here using service.adapter?
-        # Or quickly add it to service?
-        # Adding to service is cleaner. 
-        # But I'm in the middle of replacing CLI.
-        # I will fetch it here using service.adapter (exposed via service).
-        
         ref_texts = {}
         if crossref_full and response.cross_references:
              for rel in response.cross_references.relations:
                  if rel.text:
                      ref_texts[rel.target_ref] = rel.text
 
-        presenter.present_cross_references(response.cross_references, ref_texts=ref_texts, formatter=format_ref)
+        presenter.present_cross_references(response.cross_references, ref_texts=ref_texts)
 
 
 @app.command(name="add")
@@ -826,8 +747,7 @@ def list_resources(
         biblecli list books
     """
     if resource == "books":
-        from src.application.services import AdapterFactory
-        adapter = AdapterFactory.get()
+        adapter = DependencyContainer.get_bible_adapter()
         norm = adapter.normalizer
         
         ot_list = []

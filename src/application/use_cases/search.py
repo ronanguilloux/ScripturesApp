@@ -14,12 +14,16 @@ class SearchBibleUseCase:
         self.normalizer = normalizer
         self.study_notes = study_notes
 
-    def _book_label(self, book_code: str) -> str:
-        """The French abbreviation _localize_ref puts at the head of a reference."""
+    def _book_label(self, book_code: str, english: bool = False) -> Optional[str]:
+        """The full book name _localize_ref puts at the head of a reference:
+        TOB French ('Genèse'), or English ('Genesis') when reading the NRSV.
+        None for an unknown code."""
+        if english:
+            return self.normalizer.code_to_en_label.get(book_code)
         n1904 = self.normalizer.code_to_n1904.get(book_code, book_code)
-        return self.normalizer.n1904_to_tob.get(n1904, book_code)
+        return self.normalizer.n1904_to_tob.get(n1904)
 
-    def _margin_labels(self, relations, current_book):
+    def _margin_labels(self, relations, current_book, english: bool = False):
         """Apply the BJ margin convention to one verse's stack of references.
 
         A reference drops its book name when it repeats the book being read
@@ -44,11 +48,12 @@ class SearchBibleUseCase:
             # _localize_ref spells the book out ("Joël 3:1-5"); a margin needs the
             # abbreviation the BJ uses ("Jl 3:1-5"). Strip the full name, re-prefix
             # with the abbreviation unless the convention elides it.
-            full = self._book_label(book) + " "
+            full = (self._book_label(book, english) or book) + " "
             if label.startswith(full):
                 label = label[len(full):]
                 if book != current_book and book != previous_book:
-                    label = f"{self.normalizer.code_to_fr_abbr.get(book, book)} {label}"
+                    abbrs = self.normalizer.code_to_en_abbr if english else self.normalizer.code_to_fr_abbr
+                    label = f"{abbrs.get(book) or book} {label}"
 
             if rel.note == "+":
                 label += "+"
@@ -56,16 +61,14 @@ class SearchBibleUseCase:
             previous_book = book
         return out
 
-    def _localize_ref(self, target_str: str) -> str:
+    def _localize_ref(self, target_str: str, english: bool = False) -> str:
         if not target_str: return ""
-        
+
         def parse_one(ref):
             parts = ref.split(".")
             if len(parts) >= 3:
                 bk, ch, vs = parts[0], parts[1], parts[2]
-                n1904 = self.normalizer.code_to_n1904.get(bk, bk)
-                tob_name = self.normalizer.n1904_to_tob.get(n1904, bk)
-                return tob_name, ch, vs
+                return self._book_label(bk, english) or bk, ch, vs
             return None, None, None
 
         if "-" in target_str:
@@ -88,11 +91,8 @@ class SearchBibleUseCase:
         
         if " " in target_str:
              parts = target_str.split(" ", 1)
-             code = parts[0]
-             rest = parts[1]
-             n1904 = self.normalizer.code_to_n1904.get(code, code)
-             tob = self.normalizer.n1904_to_tob.get(n1904)
-             if tob: return f"{tob} {rest}"
+             name = self._book_label(parts[0], english)
+             if name: return f"{name} {parts[1]}"
              
         return target_str
 
@@ -211,7 +211,11 @@ class SearchBibleUseCase:
         is_nt = self.normalizer.is_nt(book_code)
         primary_v = version
         current_translations = translations or []
-        
+        # Same rule as the verse header in src/cli.py: English names only when an
+        # English text is asked for and French is not.
+        lowered = {t.lower() for t in current_translations}
+        english = bool({'en', 'nrsv'} & lowered) and 'fr' not in lowered
+
         candidates = []
         for t in current_translations:
             t = t.lower()
@@ -290,28 +294,13 @@ class SearchBibleUseCase:
                          pass
                  
                  header_name = None
-                 is_french = False
-                 if current_translations:
-                     if 'fr' in [t.lower() for t in current_translations]: is_french = True
-                 else:
-                     is_french = True
-                 
                  code = item_primary.book_code
-                 if is_french:
-                     n1904_name = self.normalizer.code_to_n1904.get(code, code)
-                     tob_name = self.normalizer.n1904_to_tob.get(n1904_name)
-                     if tob_name: header_name = tob_name
-                 
-                 if not header_name:
-                     is_english = False
-                     if current_translations and 'en' in [t.lower() for t in current_translations]: is_english = True
-                     if item_primary.version == "N1904_EN": is_english = True
-                     
-                     if is_english:
-                         en_name = self.normalizer.code_to_n1904.get(code, code)
-                         if en_name: header_name = en_name.replace("_", " ")
+                 if 'fr' in lowered or not current_translations:
+                     header_name = self._book_label(code)
+                 if not header_name and ({'en', 'nrsv'} & lowered
+                                         or item_primary.version in ("N1904_EN", "NRSV")):
+                     header_name = self._book_label(code, english=True)
 
-                 import dataclasses
                  item_primary = dataclasses.replace(item_primary, book_name=header_name)
                  
                  verses_data.append(VerseItem(
@@ -345,7 +334,7 @@ class SearchBibleUseCase:
              def build(r):
                  return CrossReferenceRelation(
                      target_ref=r["target"],
-                     target_ref_localized=self._localize_ref(r["target"]),
+                     target_ref_localized=self._localize_ref(r["target"], english),
                      rel_type=CrossReferenceType(r.get("type", "parallel")),
                      note=r.get("note")
                  )
@@ -367,7 +356,7 @@ class SearchBibleUseCase:
                  # rank on it here instead.
                  v_relations = [build(r) for r in raw[:crossref_max]]
                  v_relations.sort(key=sort_key)
-                 v_relations = self._margin_labels(v_relations, b)
+                 v_relations = self._margin_labels(v_relations, b, english)
                  if v_notes or v_relations:
                      per_verse_refs[f"{b}.{c}.{v}"] = VerseCrossReferences(
                          notes=v_notes, relations=v_relations
@@ -397,6 +386,7 @@ class SearchBibleUseCase:
                          
                          parsed = None
                          verses_to_fetch_list = []
+                         truncated = False
                          
                          if "-" in target:
                              parts = target.split("-")
@@ -426,10 +416,15 @@ class SearchBibleUseCase:
                                          else:
                                              b_e, c_e, v_e = None, None, None
                                      
-                                     if b_e and b_s == b_e:
-                                         if c_s == c_e:
-                                             for v in range(v_s, v_e + 1):
-                                                 verses_to_fetch_list.append((b_s, c_s, v))
+                                     if b_e and (b_s, c_s) == (b_e, c_e):
+                                         for v in range(v_s, v_e + 1):
+                                             verses_to_fetch_list.append((b_s, c_s, v))
+                                     elif b_e:
+                                         # ponytail: a range across chapters (Oxford notes
+                                         # are full of GEN.1.1-GEN.2.3) shows its first
+                                         # verse then "…"; cap at N verses if one isn't enough.
+                                         verses_to_fetch_list.append((b_s, c_s, v_s))
+                                         truncated = True
                          else:
                              parsed = self.bible_provider.normalize_reference(target)
                              if parsed:
@@ -471,7 +466,7 @@ class SearchBibleUseCase:
                                              v_texts.append(v_obj.text)
                                      except: pass
                                  if v_texts:
-                                     texts_acc.append(" ".join(v_texts))
+                                     texts_acc.append(" ".join(v_texts).rstrip() + " …" if truncated else " ".join(v_texts))
                              
                              if texts_acc:
                                   text_content = "\n".join(texts_acc)

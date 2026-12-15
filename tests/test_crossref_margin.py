@@ -26,18 +26,18 @@ def normalizer():
     return BookNormalizer("data")
 
 
-def _labels(use_case, targets, current_book, notes=None):
+def _labels(use_case, targets, current_book, notes=None, english=False):
     notes = notes or {}
     rels = [
         CrossReferenceRelation(
             target_ref=t,
             rel_type=CrossReferenceType.PARALLEL,
-            target_ref_localized=use_case._localize_ref(t),
+            target_ref_localized=use_case._localize_ref(t, english),
             note=notes.get(t, ""),
         )
         for t in targets
     ]
-    return [r.target_ref_margin for r in use_case._margin_labels(rels, current_book)]
+    return [r.target_ref_margin for r in use_case._margin_labels(rels, current_book, english)]
 
 
 @pytest.fixture(scope="module")
@@ -75,6 +75,13 @@ def test_note_marker_is_kept(use_case):
     ) == ["Mt 14:33+"]
 
 
+def test_english_names_when_reading_nrsv(use_case):
+    """With -t nrsv, a reference reads 'Genesis 2:4-6', its margin 'Gen 2:4'."""
+    assert use_case._localize_ref("GEN.2.4-GEN.2.6", english=True) == "Genesis 2:4-6"
+    assert use_case._localize_ref("GEN.2.4-GEN.2.6") == "Genèse 2:4-6"
+    assert _labels(use_case, ["GEN.2.4", "GEN.3.1"], "ACT", english=True) == ["Gen 2:4", "3:1"]
+
+
 def test_non_canonical_target_passes_through(use_case):
     """A hand-written target in a personal collection has no parsable book."""
     assert _labels(use_case, ["Jn 1:1"], "ACT") == ["Jn 1:1"]
@@ -86,15 +93,15 @@ class _FakeProvider:
     """Just enough provider to expand 'Ac 2:14-18' and hand back verses."""
 
     def normalize_reference(self, ref):
+        for code in ("ACT", "GEN", "ISA", "JOE", "ROM", "ZEC"):
+            if ref.startswith(code + "."):
+                _, c, v = ref.split("-")[0].split(".")[:3]
+                return (code, int(c), int(v))
         ref = ref.replace(".", ":").strip()
         if ref.startswith("Ac "):
             rest = ref[3:]
             chap, _, verse = rest.partition(":")
             return ("ACT", int(chap), int(verse or 0))
-        for code in ("ACT", "ISA", "JOE", "ROM", "ZEC"):
-            if ref.startswith(code + "."):
-                _, c, v = ref.split(".")[:3]
-                return (code, int(c), int(v))
         return None
 
     def get_verse(self, book, chapter, verse, version="N1904"):
@@ -120,6 +127,8 @@ def acts_refs(tmp_path_factory, normalizer):
                  {"target": f"ISA.{n}.1", "type": "parallel", "note": ""}
                  for n in range(2, 14)
              ]},
+            {"source": "ACT.2.19", "notes": "",
+             "relations": [{"target": "GEN.1.1-GEN.2.3", "type": "parallel", "note": ""}]},
         ],
     }
     with open(path, "w", encoding="utf-8") as fh:
@@ -167,3 +176,13 @@ def test_cap_is_configurable(acts_refs, margin_use_case):
     )
     v17 = next(i for i in resp.verses if i.primary.verse == 17)
     assert len(v17.cross_references.relations) == 5
+
+
+def test_full_text_of_a_cross_chapter_range_is_its_first_verse(acts_refs, margin_use_case):
+    """-f on GEN.1.1-GEN.2.3 shows Gn 1:1 and an ellipsis, not nothing and not two chapters."""
+    resp = margin_use_case.execute(
+        "Ac 2:19", translations=["fr"], crossref_full=True,
+        crossref_source="marginfixture",
+    )
+    rel = next(r for r in resp.cross_references.relations if r.target_ref == "GEN.1.1-GEN.2.3")
+    assert rel.text == "texte GEN 1:1 …"

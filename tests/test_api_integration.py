@@ -57,6 +57,7 @@ def mock_adapter():
     # Mock code mappings
     adapter.normalizer.code_to_n1904.get.side_effect = lambda c, d=None: c
     adapter.normalizer.n1904_to_tob.get.side_effect = lambda c: "Jean" if c == "John" else "Genèse"
+    adapter.normalizer.code_to_en_label.get.side_effect = lambda c: c
     adapter.normalizer.code_to_bhsa.get.return_value = "Genesis"
     
 

@@ -93,7 +93,7 @@ import sys
 runner = CliRunner()
 
 def test_cli_find_french_tob():
-    # Mock BibleService
+    # Mock the find use case response
     mock_response = FindResponse(
         lemma="élie",
         original="élie", 
@@ -160,7 +160,7 @@ def test_cli_find_french_bj_upper():
         assert call_args["bible"] == "BJ"
 
 def test_cli_find_invalid_bible():
-    # BibleService.find raises ValueError for invalid inputs if logic is there.
+    # FindWordsUseCase raises ValueError for invalid inputs.
     # But checking CLI arg validation logic.
     # In new CLI, we pass args to service. Service raises ValueError.
     

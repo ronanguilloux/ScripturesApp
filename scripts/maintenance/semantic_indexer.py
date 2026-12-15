@@ -14,12 +14,12 @@ if os.path.basename(project_root) == "scripts":
     
 sys.path.append(project_root)
 
-from src.application.services import AdapterFactory
+from src.dependencies import DependencyContainer
 from src.domain.models import Verse
 
 def main():
     print("Initializing Adapter...")
-    adapter = AdapterFactory.get()
+    adapter = DependencyContainer.get_bible_adapter()
     normalizer = adapter.normalizer
     
     print("Loading Model...")

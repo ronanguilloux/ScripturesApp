@@ -42,7 +42,7 @@ class VersePresenter:
             prefix = f"[{n.label}] " if n.label else "▸ "
             typer.secho(f"  {prefix}{n.text}", dim=True)
 
-    def present_cross_references(self, refs: VerseCrossReferences, ref_texts: dict = None, formatter=None):
+    def present_cross_references(self, refs: VerseCrossReferences, ref_texts: dict = None):
         if not refs or (not refs.relations and not refs.notes):
             return
 
@@ -66,7 +66,7 @@ class VersePresenter:
                  for r in rels:
                      note_str = f" ({r.note})" if r.note else ""
                      
-                     target_label = formatter(r.target_ref) if formatter else r.target_ref
+                     target_label = r.target_ref_localized or r.target_ref
                      
                      # Check indent style parity with Legacy
                      # Legacy: "        Is 1:12" (8 spaces?)

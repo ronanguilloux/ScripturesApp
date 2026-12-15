@@ -1,0 +1,1015 @@
+{
+  "metadata": {
+    "description": "Table de correspondance des livres bibliques : Bible de Jérusalem (BJ), TOB 2010, NRSVue (avec Apocryphes/Deutérocanoniques) et codes standards USFM/OSIS.",
+    "total_entries": 82,
+    "editions": {
+      "bj": "Bible de Jérusalem (canon catholique, 73 livres)",
+      "tob": "Traduction œcuménique de la Bible, éd. 2010 (79 livres / 82 entrées avec suppléments séparés)",
+      "nrsvue": "New Revised Standard Version Updated Edition (with Apocrypha)"
+    }
+  },
+  "books": [
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Genèse",
+      "name_fr_tob": "Genèse",
+      "name_en_nrsvue": "Genesis",
+      "codes": {
+        "bj": "Gn",
+        "tob": "Gn",
+        "usfm": "GEN",
+        "osis": "Gen"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Exode",
+      "name_fr_tob": "Exode",
+      "name_en_nrsvue": "Exodus",
+      "codes": {
+        "bj": "Ex",
+        "tob": "Ex",
+        "usfm": "EXO",
+        "osis": "Exod"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Lévitique",
+      "name_fr_tob": "Lévitique",
+      "name_en_nrsvue": "Leviticus",
+      "codes": {
+        "bj": "Lv",
+        "tob": "Lv",
+        "usfm": "LEV",
+        "osis": "Lev"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Nombres",
+      "name_fr_tob": "Nombres",
+      "name_en_nrsvue": "Numbers",
+      "codes": {
+        "bj": "Nb",
+        "tob": "Nb",
+        "usfm": "NUM",
+        "osis": "Num"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Deutéronome",
+      "name_fr_tob": "Deutéronome",
+      "name_en_nrsvue": "Deuteronomy",
+      "codes": {
+        "bj": "Dt",
+        "tob": "Dt",
+        "usfm": "DEU",
+        "osis": "Deut"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Josué",
+      "name_fr_tob": "Josué",
+      "name_en_nrsvue": "Joshua",
+      "codes": {
+        "bj": "Jos",
+        "tob": "Jos",
+        "usfm": "JOS",
+        "osis": "Josh"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Juges",
+      "name_fr_tob": "Juges",
+      "name_en_nrsvue": "Judges",
+      "codes": {
+        "bj": "Jg",
+        "tob": "Jg",
+        "usfm": "JDG",
+        "osis": "Judg"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Ruth",
+      "name_fr_tob": "Ruth",
+      "name_en_nrsvue": "Ruth",
+      "codes": {
+        "bj": "Rt",
+        "tob": "Rt",
+        "usfm": "RUT",
+        "osis": "Ruth"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "1 Samuel",
+      "name_fr_tob": "1 Samuel",
+      "name_en_nrsvue": "1 Samuel",
+      "codes": {
+        "bj": "1 S",
+        "tob": "1 S",
+        "usfm": "1SA",
+        "osis": "1Sam"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "2 Samuel",
+      "name_fr_tob": "2 Samuel",
+      "name_en_nrsvue": "2 Samuel",
+      "codes": {
+        "bj": "2 S",
+        "tob": "2 S",
+        "usfm": "2SA",
+        "osis": "2Sam"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "1 Rois",
+      "name_fr_tob": "1 Rois",
+      "name_en_nrsvue": "1 Kings",
+      "codes": {
+        "bj": "1 R",
+        "tob": "1 R",
+        "usfm": "1KI",
+        "osis": "1Kgs"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "2 Rois",
+      "name_fr_tob": "2 Rois",
+      "name_en_nrsvue": "2 Kings",
+      "codes": {
+        "bj": "2 R",
+        "tob": "2 R",
+        "usfm": "2KI",
+        "osis": "2Kgs"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "1 Chroniques",
+      "name_fr_tob": "1 Chroniques",
+      "name_en_nrsvue": "1 Chronicles",
+      "codes": {
+        "bj": "1 Ch",
+        "tob": "1 Ch",
+        "usfm": "1CH",
+        "osis": "1Chr"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "2 Chroniques",
+      "name_fr_tob": "2 Chroniques",
+      "name_en_nrsvue": "2 Chronicles",
+      "codes": {
+        "bj": "2 Ch",
+        "tob": "2 Ch",
+        "usfm": "2CH",
+        "osis": "2Chr"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Esdras",
+      "name_fr_tob": "Esdras",
+      "name_en_nrsvue": "Ezra",
+      "codes": {
+        "bj": "Esd",
+        "tob": "Esd",
+        "usfm": "EZR",
+        "osis": "Ezra"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Néhémie",
+      "name_fr_tob": "Néhémie",
+      "name_en_nrsvue": "Nehemiah",
+      "codes": {
+        "bj": "Né",
+        "tob": "Ne",
+        "usfm": "NEH",
+        "osis": "Neh"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Esther",
+      "name_fr_tob": "Esther",
+      "name_en_nrsvue": "Esther",
+      "codes": {
+        "bj": "Est",
+        "tob": "Est",
+        "usfm": "EST",
+        "osis": "Esth"
+      },
+      "notes": "La BJ intègre directement les ajouts grecs dans Esther ; la TOB et la NRSVue distinguent le texte hébreu des suppléments grecs."
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Job",
+      "name_fr_tob": "Job",
+      "name_en_nrsvue": "Job",
+      "codes": {
+        "bj": "Jb",
+        "tob": "Jb",
+        "usfm": "JOB",
+        "osis": "Job"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Psaumes",
+      "name_fr_tob": "Psaumes",
+      "name_en_nrsvue": "Psalms",
+      "codes": {
+        "bj": "Ps",
+        "tob": "Ps",
+        "usfm": "PSA",
+        "osis": "Ps"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Proverbes",
+      "name_fr_tob": "Proverbes",
+      "name_en_nrsvue": "Proverbs",
+      "codes": {
+        "bj": "Pr",
+        "tob": "Pr",
+        "usfm": "PRO",
+        "osis": "Prov"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "L'Ecclésiaste (Qohélet)",
+      "name_fr_tob": "Qohélet (L'Ecclésiaste)",
+      "name_en_nrsvue": "Ecclesiastes",
+      "codes": {
+        "bj": "Qo",
+        "tob": "Qo",
+        "usfm": "ECC",
+        "osis": "Eccl"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Cantique des cantiques",
+      "name_fr_tob": "Cantique des cantiques",
+      "name_en_nrsvue": "Song of Solomon",
+      "codes": {
+        "bj": "Ct",
+        "tob": "Ct",
+        "usfm": "SNG",
+        "osis": "Song"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Isaïe",
+      "name_fr_tob": "Ésaïe",
+      "name_en_nrsvue": "Isaiah",
+      "codes": {
+        "bj": "Is",
+        "tob": "Es",
+        "usfm": "ISA",
+        "osis": "Isa"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Jérémie",
+      "name_fr_tob": "Jérémie",
+      "name_en_nrsvue": "Jeremiah",
+      "codes": {
+        "bj": "Jr",
+        "tob": "Jr",
+        "usfm": "JER",
+        "osis": "Jer"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Lamentations",
+      "name_fr_tob": "Lamentations",
+      "name_en_nrsvue": "Lamentations",
+      "codes": {
+        "bj": "Lm",
+        "tob": "Lm",
+        "usfm": "LAM",
+        "osis": "Lam"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Ézéchiel",
+      "name_fr_tob": "Ézéchiel",
+      "name_en_nrsvue": "Ezekiel",
+      "codes": {
+        "bj": "Ez",
+        "tob": "Ez",
+        "usfm": "EZK",
+        "osis": "Ezek"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Daniel",
+      "name_fr_tob": "Daniel",
+      "name_en_nrsvue": "Daniel",
+      "codes": {
+        "bj": "Dn",
+        "tob": "Dn",
+        "usfm": "DAN",
+        "osis": "Dan"
+      },
+      "notes": "La BJ intègre directement les ajouts grecs dans Daniel ; la TOB et la NRSVue distinguent le texte hébreu-araméen des suppléments grecs."
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Osée",
+      "name_fr_tob": "Osée",
+      "name_en_nrsvue": "Hosea",
+      "codes": {
+        "bj": "Os",
+        "tob": "Os",
+        "usfm": "HOS",
+        "osis": "Hos"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Joël",
+      "name_fr_tob": "Joël",
+      "name_en_nrsvue": "Joel",
+      "codes": {
+        "bj": "Jl",
+        "tob": "Jl",
+        "usfm": "JOL",
+        "osis": "Joel"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Amos",
+      "name_fr_tob": "Amos",
+      "name_en_nrsvue": "Amos",
+      "codes": {
+        "bj": "Am",
+        "tob": "Am",
+        "usfm": "AMO",
+        "osis": "Amos"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Abdias",
+      "name_fr_tob": "Abdias",
+      "name_en_nrsvue": "Obadiah",
+      "codes": {
+        "bj": "Ab",
+        "tob": "Ab",
+        "usfm": "OBA",
+        "osis": "Obad"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Jonas",
+      "name_fr_tob": "Jonas",
+      "name_en_nrsvue": "Jonah",
+      "codes": {
+        "bj": "Jon",
+        "tob": "Jon",
+        "usfm": "JON",
+        "osis": "Jonah"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Michée",
+      "name_fr_tob": "Michée",
+      "name_en_nrsvue": "Micah",
+      "codes": {
+        "bj": "Mi",
+        "tob": "Mi",
+        "usfm": "MIC",
+        "osis": "Mic"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Nahum",
+      "name_fr_tob": "Nahoum",
+      "name_en_nrsvue": "Nahum",
+      "codes": {
+        "bj": "Na",
+        "tob": "Na",
+        "usfm": "NAM",
+        "osis": "Nah"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Habaquq",
+      "name_fr_tob": "Habaquq",
+      "name_en_nrsvue": "Habakkuk",
+      "codes": {
+        "bj": "Ha",
+        "tob": "Ha",
+        "usfm": "HAB",
+        "osis": "Hab"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Sophonie",
+      "name_fr_tob": "Sophonie",
+      "name_en_nrsvue": "Zephaniah",
+      "codes": {
+        "bj": "So",
+        "tob": "So",
+        "usfm": "ZEP",
+        "osis": "Zeph"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Aggée",
+      "name_fr_tob": "Aggée",
+      "name_en_nrsvue": "Haggai",
+      "codes": {
+        "bj": "Ag",
+        "tob": "Ag",
+        "usfm": "HAG",
+        "osis": "Hag"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Zacharie",
+      "name_fr_tob": "Zacharie",
+      "name_en_nrsvue": "Zechariah",
+      "codes": {
+        "bj": "Za",
+        "tob": "Za",
+        "usfm": "ZEC",
+        "osis": "Zech"
+      }
+    },
+    {
+      "section": "Ancien Testament (Protocanoniques)",
+      "name_fr_bj": "Malachie",
+      "name_fr_tob": "Malachie",
+      "name_en_nrsvue": "Malachi",
+      "codes": {
+        "bj": "Ml",
+        "tob": "Ml",
+        "usfm": "MAL",
+        "osis": "Mal"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "Tobie",
+      "name_fr_tob": "Tobit",
+      "name_en_nrsvue": "Tobit",
+      "codes": {
+        "bj": "Tb",
+        "tob": "Tb",
+        "usfm": "TOB",
+        "osis": "Tob"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "Judith",
+      "name_fr_tob": "Judith",
+      "name_en_nrsvue": "Judith",
+      "codes": {
+        "bj": "Jdt",
+        "tob": "Jdt",
+        "usfm": "JDT",
+        "osis": "Jdt"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": null,
+      "name_fr_tob": "Esther grec",
+      "name_en_nrsvue": "Additions to Esther",
+      "codes": {
+        "bj": null,
+        "tob": "Est gr",
+        "usfm": "ESG",
+        "osis": "AddEsth"
+      },
+      "notes": "Intégré directement dans Esther (Est) dans la BJ. En OSIS, 'EsthGr' est aussi utilisé pour le livre grec complet."
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "La Sagesse",
+      "name_fr_tob": "Sagesse",
+      "name_en_nrsvue": "Wisdom of Solomon",
+      "codes": {
+        "bj": "Sg",
+        "tob": "Sg",
+        "usfm": "WIS",
+        "osis": "Wis"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "L'Ecclésiastique (Siracide)",
+      "name_fr_tob": "Siracide (Ecclésiastique)",
+      "name_en_nrsvue": "Sirach",
+      "codes": {
+        "bj": "Si",
+        "tob": "Si",
+        "usfm": "SIR",
+        "osis": "Sir"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "Baruch",
+      "name_fr_tob": "Baruch",
+      "name_en_nrsvue": "Baruch",
+      "codes": {
+        "bj": "Ba",
+        "tob": "Ba",
+        "usfm": "BAR",
+        "osis": "Bar"
+      },
+      "notes": "Dans la BJ, Baruch inclut la Lettre de Jérémie au chapitre 6."
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": null,
+      "name_fr_tob": "Lettre de Jérémie",
+      "name_en_nrsvue": "Letter of Jeremiah",
+      "codes": {
+        "bj": null,
+        "tob": "Lt Jr",
+        "usfm": "LJE",
+        "osis": "EpJer"
+      },
+      "notes": "Correspond à Baruch 6 (Ba 6) dans la BJ."
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": null,
+      "name_fr_tob": "Daniel grec (Suppléments)",
+      "name_en_nrsvue": "Additions to Daniel",
+      "codes": {
+        "bj": null,
+        "tob": "Dn gr",
+        "usfm": "DAG",
+        "osis": "AddDan",
+        "usfm_split": [
+          "S3Y",
+          "SUS",
+          "BEL"
+        ],
+        "osis_split": [
+          "PrAzar",
+          "Sus",
+          "Bel"
+        ]
+      },
+      "notes": "Intégré dans Daniel (Dn 3,24-90 ; 13 ; 14) dans la BJ. En NRSVue : Prayer of Azariah and the Song of the Three Jews, Susanna, Bel and the Dragon."
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "1 Maccabées",
+      "name_fr_tob": "1 Maccabées",
+      "name_en_nrsvue": "1 Maccabees",
+      "codes": {
+        "bj": "1 M",
+        "tob": "1 M",
+        "usfm": "1MA",
+        "osis": "1Macc"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition catholique)",
+      "name_fr_bj": "2 Maccabées",
+      "name_fr_tob": "2 Maccabées",
+      "name_en_nrsvue": "2 Maccabees",
+      "codes": {
+        "bj": "2 M",
+        "tob": "2 M",
+        "usfm": "2MA",
+        "osis": "2Macc"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition orthodoxe)",
+      "name_fr_bj": null,
+      "name_fr_tob": "3 Esdras",
+      "name_en_nrsvue": "1 Esdras",
+      "codes": {
+        "bj": null,
+        "tob": "3 Esd",
+        "usfm": "1ES",
+        "osis": "1Esd"
+      },
+      "notes": "Numérotation Vulgate en TOB (3 Esdras) vs numérotation anglophone/USFM/OSIS (1 Esdras)."
+    },
+    {
+      "section": "Deutérocanoniques (Tradition orthodoxe)",
+      "name_fr_bj": null,
+      "name_fr_tob": "4 Esdras",
+      "name_en_nrsvue": "2 Esdras",
+      "codes": {
+        "bj": null,
+        "tob": "4 Esd",
+        "usfm": "2ES",
+        "osis": "2Esd"
+      },
+      "notes": "Numérotation Vulgate en TOB (4 Esdras) vs numérotation anglophone/USFM/OSIS (2 Esdras)."
+    },
+    {
+      "section": "Deutérocanoniques (Tradition orthodoxe)",
+      "name_fr_bj": null,
+      "name_fr_tob": "3 Maccabées",
+      "name_en_nrsvue": "3 Maccabees",
+      "codes": {
+        "bj": null,
+        "tob": "3 M",
+        "usfm": "3MA",
+        "osis": "3Macc"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition orthodoxe)",
+      "name_fr_bj": null,
+      "name_fr_tob": "4 Maccabées",
+      "name_en_nrsvue": "4 Maccabees",
+      "codes": {
+        "bj": null,
+        "tob": "4 M",
+        "usfm": "4MA",
+        "osis": "4Macc"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition orthodoxe)",
+      "name_fr_bj": null,
+      "name_fr_tob": "Prière de Manassé",
+      "name_en_nrsvue": "Prayer of Manasseh",
+      "codes": {
+        "bj": null,
+        "tob": "Pr Man",
+        "usfm": "MAN",
+        "osis": "PrMan"
+      }
+    },
+    {
+      "section": "Deutérocanoniques (Tradition orthodoxe)",
+      "name_fr_bj": null,
+      "name_fr_tob": "Psaume 151",
+      "name_en_nrsvue": "Psalm 151",
+      "codes": {
+        "bj": null,
+        "tob": "Ps 151",
+        "usfm": "PS2",
+        "osis": "AddPs"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Matthieu",
+      "name_fr_tob": "Matthieu",
+      "name_en_nrsvue": "Matthew",
+      "codes": {
+        "bj": "Mt",
+        "tob": "Mt",
+        "usfm": "MAT",
+        "osis": "Matt"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Marc",
+      "name_fr_tob": "Marc",
+      "name_en_nrsvue": "Mark",
+      "codes": {
+        "bj": "Mc",
+        "tob": "Mc",
+        "usfm": "MRK",
+        "osis": "Mark"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Luc",
+      "name_fr_tob": "Luc",
+      "name_en_nrsvue": "Luke",
+      "codes": {
+        "bj": "Lc",
+        "tob": "Lc",
+        "usfm": "LUK",
+        "osis": "Luke"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Jean",
+      "name_fr_tob": "Jean",
+      "name_en_nrsvue": "John",
+      "codes": {
+        "bj": "Jn",
+        "tob": "Jn",
+        "usfm": "JHN",
+        "osis": "John"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Actes des Apôtres",
+      "name_fr_tob": "Actes des Apôtres",
+      "name_en_nrsvue": "Acts",
+      "codes": {
+        "bj": "Ac",
+        "tob": "Ac",
+        "usfm": "ACT",
+        "osis": "Acts"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître aux Romains",
+      "name_fr_tob": "Lettre aux Romains",
+      "name_en_nrsvue": "Romans",
+      "codes": {
+        "bj": "Rm",
+        "tob": "Rm",
+        "usfm": "ROM",
+        "osis": "Rom"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "1re épître aux Corinthiens",
+      "name_fr_tob": "1re lettre aux Corinthiens",
+      "name_en_nrsvue": "1 Corinthians",
+      "codes": {
+        "bj": "1 Co",
+        "tob": "1 Co",
+        "usfm": "1CO",
+        "osis": "1Cor"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "2e épître aux Corinthiens",
+      "name_fr_tob": "2e lettre aux Corinthiens",
+      "name_en_nrsvue": "2 Corinthians",
+      "codes": {
+        "bj": "2 Co",
+        "tob": "2 Co",
+        "usfm": "2CO",
+        "osis": "2Cor"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître aux Galates",
+      "name_fr_tob": "Lettre aux Galates",
+      "name_en_nrsvue": "Galatians",
+      "codes": {
+        "bj": "Ga",
+        "tob": "Ga",
+        "usfm": "GAL",
+        "osis": "Gal"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître aux Éphésiens",
+      "name_fr_tob": "Lettre aux Éphésiens",
+      "name_en_nrsvue": "Ephesians",
+      "codes": {
+        "bj": "Ep",
+        "tob": "Ep",
+        "usfm": "EPH",
+        "osis": "Eph"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître aux Philippiens",
+      "name_fr_tob": "Lettre aux Philippiens",
+      "name_en_nrsvue": "Philippians",
+      "codes": {
+        "bj": "Ph",
+        "tob": "Ph",
+        "usfm": "PHP",
+        "osis": "Phil"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître aux Colossiens",
+      "name_fr_tob": "Lettre aux Colossiens",
+      "name_en_nrsvue": "Colossians",
+      "codes": {
+        "bj": "Col",
+        "tob": "Col",
+        "usfm": "COL",
+        "osis": "Col"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "1re épître aux Thessaloniciens",
+      "name_fr_tob": "1re lettre aux Thessaloniciens",
+      "name_en_nrsvue": "1 Thessalonians",
+      "codes": {
+        "bj": "1 Th",
+        "tob": "1 Th",
+        "usfm": "1TH",
+        "osis": "1Thess"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "2e épître aux Thessaloniciens",
+      "name_fr_tob": "2e lettre aux Thessaloniciens",
+      "name_en_nrsvue": "2 Thessalonians",
+      "codes": {
+        "bj": "2 Th",
+        "tob": "2 Th",
+        "usfm": "2TH",
+        "osis": "2Thess"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "1re épître à Timothée",
+      "name_fr_tob": "1re lettre à Timothée",
+      "name_en_nrsvue": "1 Timothy",
+      "codes": {
+        "bj": "1 Tm",
+        "tob": "1 Tm",
+        "usfm": "1TI",
+        "osis": "1Tim"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "2e épître à Timothée",
+      "name_fr_tob": "2e lettre à Timothée",
+      "name_en_nrsvue": "2 Timothy",
+      "codes": {
+        "bj": "2 Tm",
+        "tob": "2 Tm",
+        "usfm": "2TI",
+        "osis": "2Tim"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître à Tite",
+      "name_fr_tob": "Lettre à Tite",
+      "name_en_nrsvue": "Titus",
+      "codes": {
+        "bj": "Tt",
+        "tob": "Tt",
+        "usfm": "TIT",
+        "osis": "Titus"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître à Philémon",
+      "name_fr_tob": "Lettre à Philémon",
+      "name_en_nrsvue": "Philemon",
+      "codes": {
+        "bj": "Phm",
+        "tob": "Phm",
+        "usfm": "PHM",
+        "osis": "Phlm"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître aux Hébreux",
+      "name_fr_tob": "Lettre aux Hébreux",
+      "name_en_nrsvue": "Hebrews",
+      "codes": {
+        "bj": "He",
+        "tob": "He",
+        "usfm": "HEB",
+        "osis": "Heb"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître de Jacques",
+      "name_fr_tob": "Lettre de Jacques",
+      "name_en_nrsvue": "James",
+      "codes": {
+        "bj": "Jc",
+        "tob": "Jc",
+        "usfm": "JAS",
+        "osis": "Jas"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "1re épître de Pierre",
+      "name_fr_tob": "1re lettre de Pierre",
+      "name_en_nrsvue": "1 Peter",
+      "codes": {
+        "bj": "1 P",
+        "tob": "1 P",
+        "usfm": "1PE",
+        "osis": "1Pet"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "2e épître de Pierre",
+      "name_fr_tob": "2e lettre de Pierre",
+      "name_en_nrsvue": "2 Peter",
+      "codes": {
+        "bj": "2 P",
+        "tob": "2 P",
+        "usfm": "2PE",
+        "osis": "2Pet"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "1re épître de Jean",
+      "name_fr_tob": "1re lettre de Jean",
+      "name_en_nrsvue": "1 John",
+      "codes": {
+        "bj": "1 Jn",
+        "tob": "1 Jn",
+        "usfm": "1JN",
+        "osis": "1John"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "2e épître de Jean",
+      "name_fr_tob": "2e lettre de Jean",
+      "name_en_nrsvue": "2 John",
+      "codes": {
+        "bj": "2 Jn",
+        "tob": "2 Jn",
+        "usfm": "2JN",
+        "osis": "2John"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "3e épître de Jean",
+      "name_fr_tob": "3e lettre de Jean",
+      "name_en_nrsvue": "3 John",
+      "codes": {
+        "bj": "3 Jn",
+        "tob": "3 Jn",
+        "usfm": "3JN",
+        "osis": "3John"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Épître de Jude",
+      "name_fr_tob": "Lettre de Jude",
+      "name_en_nrsvue": "Jude",
+      "codes": {
+        "bj": "Jd",
+        "tob": "Jude",
+        "usfm": "JUD",
+        "osis": "Jude"
+      }
+    },
+    {
+      "section": "Nouveau Testament",
+      "name_fr_bj": "Apocalypse",
+      "name_fr_tob": "Apocalypse",
+      "name_en_nrsvue": "Revelation",
+      "codes": {
+        "bj": "Ap",
+        "tob": "Ap",
+        "usfm": "REV",
+        "osis": "Rev"
+      }
+    }
+  ]
+}

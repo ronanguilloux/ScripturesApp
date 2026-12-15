@@ -261,6 +261,7 @@
             "fr": {
                 "label": "Néhémie",
                 "abbreviations": [
+                    "Né",
                     "Ne"
                 ],
                 "bj": "Le livre de Néhémie"
@@ -340,7 +341,9 @@
             "fr": {
                 "label": "Ecclésiaste",
                 "abbreviations": [
-                    "Qo"
+                    "Qo",
+                    "Qohélet",
+                    "L'Ecclésiaste"
                 ],
                 "bj": "L'Ecclésiaste"
             }
@@ -357,7 +360,8 @@
             "fr": {
                 "label": "Cantique des Cantiques",
                 "abbreviations": [
-                    "Ct"
+                    "Ct",
+                    "Cantique des cantiques"
                 ],
                 "bj": "Le Cantique des Cantiques"
             }
@@ -373,7 +377,9 @@
             "fr": {
                 "label": "Ésaïe",
                 "abbreviations": [
-                    "Is"
+                    "Is",
+                    "Es",
+                    "Isaïe"
                 ],
                 "bj": "Isaïe"
             }
@@ -415,7 +421,8 @@
                 "label": "Ezekiel",
                 "bhsa_label": "Ezekiel",
                 "abbreviations": [
-                    "Ezek"
+                    "Ezek",
+                    "EZK"
                 ]
             },
             "fr": {
@@ -460,7 +467,8 @@
             "en": {
                 "label": "Joel",
                 "abbreviations": [
-                    "Joel"
+                    "Joel",
+                    "JOL"
                 ]
             },
             "fr": {
@@ -538,13 +546,15 @@
             "en": {
                 "label": "Nahum",
                 "abbreviations": [
-                    "Nah"
+                    "Nah",
+                    "NAM"
                 ]
             },
             "fr": {
                 "label": "Nahum",
                 "abbreviations": [
-                    "Na"
+                    "Na",
+                    "Nahoum"
                 ],
                 "bj": "Nahum"
             }
@@ -560,7 +570,8 @@
             "fr": {
                 "label": "Habacuc",
                 "abbreviations": [
-                    "Ha"
+                    "Ha",
+                    "Habaquq"
                 ],
                 "bj": "Habaquq"
             }
@@ -632,7 +643,8 @@
             "en": {
                 "label": "Matthew",
                 "abbreviations": [
-                    "Mt"
+                    "Mt",
+                    "Matt"
                 ]
             },
             "fr": {
@@ -713,7 +725,9 @@
             "fr": {
                 "label": "Romains",
                 "abbreviations": [
-                    "Rm"
+                    "Rm",
+                    "Épître aux Romains",
+                    "Lettre aux Romains"
                 ],
                 "bj": "Epître aux Romains"
             }
@@ -728,7 +742,9 @@
             "fr": {
                 "label": "1 Corinthiens",
                 "abbreviations": [
-                    "1 Co"
+                    "1 Co",
+                    "1re épître aux Corinthiens",
+                    "1re lettre aux Corinthiens"
                 ],
                 "bj": "Premier Epître aux Corinthiens"
             }
@@ -743,7 +759,9 @@
             "fr": {
                 "label": "2 Corinthiens",
                 "abbreviations": [
-                    "2 Co"
+                    "2 Co",
+                    "2e épître aux Corinthiens",
+                    "2e lettre aux Corinthiens"
                 ],
                 "bj": "Deuxième Epître aux Corinthiens"
             }
@@ -758,7 +776,9 @@
             "fr": {
                 "label": "Galates",
                 "abbreviations": [
-                    "Ga"
+                    "Ga",
+                    "Épître aux Galates",
+                    "Lettre aux Galates"
                 ],
                 "bj": "Epître aux Galates"
             }
@@ -773,7 +793,9 @@
             "fr": {
                 "label": "Éphésiens",
                 "abbreviations": [
-                    "Ep"
+                    "Ep",
+                    "Épître aux Éphésiens",
+                    "Lettre aux Éphésiens"
                 ],
                 "bj": "Epître aux Ephésiens"
             }
@@ -788,7 +810,9 @@
             "fr": {
                 "label": "Philippiens",
                 "abbreviations": [
-                    "Ph"
+                    "Ph",
+                    "Épître aux Philippiens",
+                    "Lettre aux Philippiens"
                 ],
                 "bj": "Epître aux Philippiens"
             }
@@ -803,7 +827,9 @@
             "fr": {
                 "label": "Colossiens",
                 "abbreviations": [
-                    "Col"
+                    "Col",
+                    "Épître aux Colossiens",
+                    "Lettre aux Colossiens"
                 ],
                 "bj": "Epître aux Colossiens"
             }
@@ -818,7 +844,9 @@
             "fr": {
                 "label": "1 Thessaloniciens",
                 "abbreviations": [
-                    "1 Th"
+                    "1 Th",
+                    "1re épître aux Thessaloniciens",
+                    "1re lettre aux Thessaloniciens"
                 ],
                 "bj": "Premier Epître aux Théssaloniciens"
             }
@@ -833,7 +861,9 @@
             "fr": {
                 "label": "2 Thessaloniciens",
                 "abbreviations": [
-                    "2 Th"
+                    "2 Th",
+                    "2e épître aux Thessaloniciens",
+                    "2e lettre aux Thessaloniciens"
                 ],
                 "bj": "Deuxième Epître aux Théssaloniciens"
             }
@@ -848,7 +878,9 @@
             "fr": {
                 "label": "1 Timothée",
                 "abbreviations": [
-                    "1 Tm"
+                    "1 Tm",
+                    "1re épître à Timothée",
+                    "1re lettre à Timothée"
                 ],
                 "bj": "Premier Epître à Timothée"
             }
@@ -863,7 +895,9 @@
             "fr": {
                 "label": "2 Timothée",
                 "abbreviations": [
-                    "2 Tm"
+                    "2 Tm",
+                    "2e épître à Timothée",
+                    "2e lettre à Timothée"
                 ],
                 "bj": "Deuxième Epître à Timothée"
             }
@@ -878,7 +912,9 @@
             "fr": {
                 "label": "Tite",
                 "abbreviations": [
-                    "Tt"
+                    "Tt",
+                    "Épître à Tite",
+                    "Lettre à Tite"
                 ],
                 "bj": "Epître à Tite"
             }
@@ -887,13 +923,16 @@
             "en": {
                 "label": "Philemon",
                 "abbreviations": [
-                    "Phm"
+                    "Phm",
+                    "Phlm"
                 ]
             },
             "fr": {
                 "label": "Philémon",
                 "abbreviations": [
-                    "Phm"
+                    "Phm",
+                    "Épître à Philémon",
+                    "Lettre à Philémon"
                 ],
                 "bj": "Epître à Philémon"
             }
@@ -908,7 +947,9 @@
             "fr": {
                 "label": "Hébreux",
                 "abbreviations": [
-                    "He"
+                    "He",
+                    "Épître aux Hébreux",
+                    "Lettre aux Hébreux"
                 ],
                 "bj": "Epître aux Hébreux"
             }
@@ -923,7 +964,9 @@
             "fr": {
                 "label": "Jacques",
                 "abbreviations": [
-                    "Jc"
+                    "Jc",
+                    "Épître de Jacques",
+                    "Lettre de Jacques"
                 ],
                 "bj": "Epître de Saint Jacques"
             }
@@ -938,7 +981,9 @@
             "fr": {
                 "label": "1 Pierre",
                 "abbreviations": [
-                    "1 P"
+                    "1 P",
+                    "1re épître de Pierre",
+                    "1re lettre de Pierre"
                 ],
                 "bj": "Premier Epître de Saint Pierre"
             }
@@ -953,7 +998,9 @@
             "fr": {
                 "label": "2 Pierre",
                 "abbreviations": [
-                    "2 P"
+                    "2 P",
+                    "2e épître de Pierre",
+                    "2e lettre de Pierre"
                 ],
                 "bj": "Deuxième Epître de Saint Pierre"
             }
@@ -962,13 +1009,16 @@
             "en": {
                 "label": "1 John",
                 "abbreviations": [
-                    "1 Jn"
+                    "1 Jn",
+                    "1John"
                 ]
             },
             "fr": {
                 "label": "1 Jean",
                 "abbreviations": [
-                    "1 Jn"
+                    "1 Jn",
+                    "1re épître de Jean",
+                    "1re lettre de Jean"
                 ],
                 "bj": "Premier Epître de Saint Jean"
             }
@@ -977,13 +1027,16 @@
             "en": {
                 "label": "2 John",
                 "abbreviations": [
-                    "2 Jn"
+                    "2 Jn",
+                    "2John"
                 ]
             },
             "fr": {
                 "label": "2 Jean",
                 "abbreviations": [
-                    "2 Jn"
+                    "2 Jn",
+                    "2e épître de Jean",
+                    "2e lettre de Jean"
                 ],
                 "bj": "Deuxième Epître de Saint Jean"
             }
@@ -992,13 +1045,16 @@
             "en": {
                 "label": "3 John",
                 "abbreviations": [
-                    "3 Jn"
+                    "3 Jn",
+                    "3John"
                 ]
             },
             "fr": {
                 "label": "3 Jean",
                 "abbreviations": [
-                    "3 Jn"
+                    "3 Jn",
+                    "3e épître de Jean",
+                    "3e lettre de Jean"
                 ],
                 "bj": "Troisième Epître de Saint Jean"
             }
@@ -1013,7 +1069,9 @@
             "fr": {
                 "label": "Jude",
                 "abbreviations": [
-                    "Jd"
+                    "Jd",
+                    "Épître de Jude",
+                    "Lettre de Jude"
                 ],
                 "bj": "Epître de Saint Jude"
             }
@@ -1041,9 +1099,10 @@
                 ]
             },
             "fr": {
-                "label": "Tobie",
+                "label": "Tobit",
                 "abbreviations": [
-                    "Tb"
+                    "Tb",
+                    "Tobie"
                 ],
                 "bj": "Tobie"
             }
@@ -1073,7 +1132,8 @@
             "fr": {
                 "label": "1 Macchabées",
                 "abbreviations": [
-                    "1 M"
+                    "1 M",
+                    "1 Maccabées"
                 ],
                 "bj": "Premier livre des Maccabées"
             }
@@ -1088,7 +1148,8 @@
             "fr": {
                 "label": "2 Macchabées",
                 "abbreviations": [
-                    "2 M"
+                    "2 M",
+                    "2 Maccabées"
                 ],
                 "bj": "Deuxième livre des Maccabées"
             }
@@ -1097,13 +1158,15 @@
             "en": {
                 "label": "Wisdom",
                 "abbreviations": [
-                    "Wis"
+                    "Wis",
+                    "Wisdom of Solomon"
                 ]
             },
             "fr": {
                 "label": "Sagesse",
                 "abbreviations": [
-                    "Sg"
+                    "Sg",
+                    "La Sagesse"
                 ],
                 "bj": "Sagesse de Salomon"
             }
@@ -1116,9 +1179,11 @@
                 ]
             },
             "fr": {
-                "label": "Ecclésiastique",
+                "label": "Siracide",
                 "abbreviations": [
-                    "Si"
+                    "Si",
+                    "Ecclésiastique",
+                    "L'Ecclésiastique"
                 ],
                 "bj": "L'Ecclésiastique"
             }
@@ -1143,7 +1208,8 @@
                 "label": "Esther (Greek)",
                 "abbreviations": [
                     "Add Esth",
-                    "Gk Esth"
+                    "Gk Esth",
+                    "Additions to Esther"
                 ]
             },
             "fr": {
@@ -1235,7 +1301,7 @@
             "fr": {
                 "label": "Prière de Manassé",
                 "abbreviations": [
-                    "Pr Ma"
+                    "Pr Man"
                 ]
             }
         },
@@ -1243,7 +1309,8 @@
             "en": {
                 "label": "Psalm 151",
                 "abbreviations": [
-                    "Ps151"
+                    "Ps151",
+                    "AddPs"
                 ]
             },
             "fr": {
@@ -1263,7 +1330,8 @@
             "fr": {
                 "label": "3 Macchabées",
                 "abbreviations": [
-                    "3 M"
+                    "3 M",
+                    "3 Maccabées"
                 ]
             }
         },
@@ -1291,7 +1359,8 @@
             "fr": {
                 "label": "4 Macchabées",
                 "abbreviations": [
-                    "4 M"
+                    "4 M",
+                    "4 Maccabées"
                 ]
             }
         }

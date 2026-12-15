@@ -9,6 +9,7 @@ class BookNormalizer:
         self.n1904_to_code = {}
         self.code_to_fr_abbr = {}
         self.code_to_en_abbr = {}
+        self.code_to_en_label = {}
         self.code_to_bhsa = {}
         self.code_to_abbreviations = {}
         self.code_to_n1904 = {}
@@ -81,6 +82,7 @@ class BookNormalizer:
                     self.n1904_to_code[en_key] = code
                     self.code_to_fr_abbr[code] = fr_abbr
                     self.code_to_en_abbr[code] = en_abbr
+                    self.code_to_en_label[code] = en_label
                     self.code_to_abbreviations[code] = abbreviations # Now stores all abbreviations
                     self.code_to_n1904[code] = en_key
                     
@@ -123,22 +125,21 @@ class BookNormalizer:
         Returns (book_code, chapter, verse, standardized_str) or None if invalid.
         """
         # Simple cleanup
-        ref_str = ref_str.strip().replace(',', ':').replace('_', ' ')
-        
-        # 1. Identify valid book name/abbr
-        # We need to split space-separated or find longest match
+        ref_str = ref_str.strip().replace(',', ':').replace('_', ' ').replace('’', "'")
+
+        # 1. Identify valid book name/abbr: longest match first, so that
+        # "Cantique des cantiques 1:1" or "1re lettre aux Corinthiens 2:3" resolve.
         parts = ref_str.split()
         book_key = None
         remaining = ""
-        
+
         if len(parts) >= 2:
-            two_word = f"{parts[0]} {parts[1]}"
-            if two_word in self.abbreviations:
-                book_key = self.abbreviations[two_word]
-                remaining = " ".join(parts[2:])
-            elif parts[0] in self.abbreviations:
-                book_key = self.abbreviations[parts[0]]
-                remaining = " ".join(parts[1:])
+            for k in range(len(parts), 0, -1):
+                name = " ".join(parts[:k])
+                if name in self.abbreviations:
+                    book_key = self.abbreviations[name]
+                    remaining = " ".join(parts[k:])
+                    break
         elif len(parts) == 1:
             # Maybe just "Gen.1.1" or "Gen"
             # Try splitting by dot if present
